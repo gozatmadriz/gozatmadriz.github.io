@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import ClubCard from '../components/ClubCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CLUBS, ZONES, GENRES, slugify } from '../data/clubs';
+import { DAYS, SITE } from '../data/site';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.toString(),
+};
+---
+<Base title={SITE.name} jsonLd={jsonLd}>
+  <h1>¿Dónde salir de fiesta en Madrid <span class="hl" id="today-label">hoy</span>?</h1>
+  <p class="lead">Discotecas y fiestas de Madrid filtradas por día, zona, música, precio y valoración. Sin registros, sin suscripciones.</p>
+
+  <form class="filters" id="filters" onsubmit="return false">
+    <label>Día
+      <select name="day">
+        <option value="">Cualquier día</option>
+        {DAYS.map((d) => <option value={d.key}>{d.label}</option>)}
+      </select>
+    </label>
+    <label>Zona
+      <select name="zone">
+        <option value="">Todas</option>
+        {ZONES.map((z) => <option value={z}>{z}</option>)}
+      </select>
+    </label>
+    <label>Música
+      <select name="genre">
+        <option value="">Toda</option>
+        {GENRES.map((g) => <option value={g}>{g}</option>)}
+      </select>
+    </label>
+    <label>Precio máx.
+      <select name="price">
+        <option value="">Sin límite</option>
+        <option value="10">Hasta 10 €</option>
+        <option value="15">Hasta 15 €</option>
+        <option value="20">Hasta 20 €</option>
+      </select>
+    </label>
+    <label>Ordenar
+      <select name="sort">
+        <option value="rating">Mejor valoradas</option>
+        <option value="price">Más baratas</option>
+        <option value="name">A–Z</option>
+      </select>
+    </label>
+  </form>
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <AdSlot slot="top" />
+
+  <div class="grid" id="results">
+    {CLUBS.map((c) => <ClubCard club={c} />)}
+  </div>
+  <p class="empty" id="empty" hidden>No hay resultados con esos filtros. Prueba con otro día o zona.</p>
+
+  <AdSlot slot="inFeed" />
+
+  <h2>Explora por zona</h2>
+  <div class="chips">{ZONES.map((z) => <a class="chip" href={`/zona/${slugify(z)}/`}>Discotecas en {z}</a>)}</div>
+  <h2>Explora por música</h2>
+  <div class="chips">{GENRES.map((g) => <a class="chip" href={`/musica/${slugify(g)}/`}>{g} en Madrid</a>)}</div>
+
+  <p class="note" style="margin-top:32px">Información orientativa. Horarios, precios y sesiones pueden cambiar: confirma con el local antes de ir.</p>
+
+  <script>
+    const DAY_KEYS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+    const LABELS: Record<string, string> = { lunes: 'el lunes', martes: 'el martes', miercoles: 'el miércoles', jueves: 'el jueves', viernes: 'el viernes', sabado: 'el sábado', domingo: 'el domingo' };
+    const form = document.getElementById('filters') as HTMLFormElement;
+    const grid = document.getElementById('results')!;
+    const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+    const count = document.getElementById('count')!;
+    const empty = document.getElementById('empty')!;
+    const label = document.getElementById('today-label')!;
+
+    // "Hoy" según la hora de Madrid; antes de las 7:00 cuenta como la noche anterior
+    function madridNightKey() {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+      if (now.getHours() < 7) now.setDate(now.getDate() - 1);
+      return DAY_KEYS[now.getDay()];
+    }
+
+    const params = new URLSearchParams(location.search);
+    for (const el of form.elements as any) if (el.name && params.has(el.name)) el.value = params.get(el.name);
+    if (!params.has('day')) (form.elements.namedItem('day') as HTMLSelectElement).value = madridNightKey();
+
+    function apply() {
+      const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      let visible = cards.filter((c) => {
+        const d = c.dataset;
+        if (f.day && !d.days!.split(',').includes(f.day)) return false;
+        if (f.zone && d.zone !== f.zone) return false;
+        if (f.genre && !d.genres!.split(',').includes(f.genre)) return false;
+        if (f.price && Number(d.price) > Number(f.price)) return false;
+        return true;
+      });
+      const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        rating: (a, b) => Number(b.dataset.rating) - Number(a.dataset.rating),
+        price: (a, b) => Number(a.dataset.price) - Number(b.dataset.price),
+        name: (a, b) => a.dataset.name!.localeCompare(b.dataset.name!),
+      };
+      visible.sort(cmp[f.sort] ?? cmp.rating);
+      cards.forEach((c) => (c.hidden = true));
+      visible.forEach((c) => { c.hidden = false; grid.appendChild(c); });
+      count.textContent = `${visible.length} ${visible.length === 1 ? 'sitio' : 'sitios'}`;
+      empty.hidden = visible.length > 0;
+      label.textContent = !f.day ? 'esta semana' : f.day === madridNightKey() ? 'hoy' : LABELS[f.day];
+      const q = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'sort' && v === 'rating')));
+      history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+    }
+    form.addEventListener('change', apply);
+    apply();
+  </script>
+</Base>
+
+<style>
+  .hl { color: var(--accent); }
+  .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: 14px; }
+  .filters label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .filters select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px; font-size: .95rem; }
+  .count { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+  .empty { color: var(--muted); text-align: center; padding: 30px; }
+  :global(.card[hidden]) { display: none; }
+</style>

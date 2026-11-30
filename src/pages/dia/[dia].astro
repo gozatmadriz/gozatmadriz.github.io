@@ -1,0 +1,29 @@
+---
+import ListingPage from '../../components/ListingPage.astro';
+import { clubsOnDay } from '../../data/clubs';
+import { DAYS } from '../../data/site';
+export function getStaticPaths() {
+  return DAYS.map((d) => ({ params: { dia: d.key }, props: { day: d } }));
+}
+const { day } = Astro.props;
+const lower = day.label.toLowerCase();
+const intros: Record<string, string> = {
+  lunes: 'Sí, en Madrid también se sale los lunes. Estas son las fiestas y discotecas abiertas el lunes por la noche.',
+  martes: 'Planes para salir un martes en Madrid: sesiones entre semana con buen ambiente y precios bajos.',
+  miercoles: 'Ecuador de la semana: afterworks, clases de baile y fiestas del miércoles en Madrid.',
+  jueves: 'El jueves es la noche universitaria de Madrid. Discotecas y fiestas abiertas el jueves.',
+  viernes: 'Arranca el finde: las mejores discotecas y fiestas del viernes en Madrid.',
+  sabado: 'La gran noche: todas las discotecas y fiestas abiertas el sábado en Madrid.',
+  domingo: 'Afters, tea dances y fiestas de domingo en Madrid para alargar el fin de semana.',
+};
+---
+<ListingPage
+  title={`Discotecas y fiestas el ${lower} en Madrid`}
+  h1={`Fiestas y discotecas abiertas el ${lower} en Madrid`}
+  intro={intros[day.key]}
+  clubs={clubsOnDay(day.key)}
+  day={day.key}
+  crumb={day.label}
+  relatedTitle="Otros días"
+  related={DAYS.filter((d) => d.key !== day.key).map((d) => ({ href: `/dia/${d.key}/`, label: `Fiestas el ${d.label.toLowerCase()}` }))}
+/>

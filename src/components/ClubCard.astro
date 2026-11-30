@@ -1,0 +1,52 @@
+---
+import type { Club } from '../data/clubs';
+import { dayLabel } from '../data/site';
+interface Props { club: Club; day?: string }
+const { club, day } = Astro.props;
+const session = day ? club.sessions.find((s) => s.day === day) : undefined;
+const days = club.sessions.map((s) => s.day);
+---
+<article
+  class="card"
+  data-days={days.join(',')}
+  data-zone={club.zone}
+  data-genres={club.genres.join(',')}
+  data-price={club.priceFrom}
+  data-rating={club.rating ?? 0}
+  data-name={club.name.toLowerCase()}
+>
+  <div class="top">
+    <span class="zone">{club.zone}</span>
+    {club.rating !== null ? (
+      <span class="rating" title={`${club.reviews} valoraciones`}>★ {club.rating.toFixed(1)} <small>({club.reviews})</small></span>
+    ) : <span class="rating muted">Sin valoraciones</span>}
+  </div>
+  <h3><a href={`/discoteca/${club.slug}/`}>{club.name}</a></h3>
+  {session && <p class="session">🎉 {session.name} · {session.music}</p>}
+  <p class="desc">{club.description}</p>
+  <div class="chips">
+    {club.genres.map((g) => <span class="chip">{g}</span>)}
+  </div>
+  <dl class="facts">
+    <div><dt>Horario</dt><dd>{club.open}–{club.close}</dd></div>
+    <div><dt>Desde</dt><dd>{club.priceFrom} €{club.drinkIncluded ? ' + copa' : ''}</dd></div>
+    <div><dt>Abre</dt><dd>{days.map((d) => dayLabel(d).slice(0, 3)).join(' · ')}</dd></div>
+  </dl>
+  <a class="more" href={`/discoteca/${club.slug}/`}>Ver detalles →</a>
+</article>
+<style>
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+  .top { display: flex; justify-content: space-between; font-size: .82rem; }
+  .zone { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .rating { color: var(--star); font-weight: 700; }
+  .rating small, .muted { color: var(--muted); font-weight: 400; }
+  h3 { margin: 0; font-size: 1.2rem; }
+  h3 a { text-decoration: none; }
+  .session { margin: 0; font-size: .9rem; color: var(--text); background: var(--surface-2); padding: 6px 10px; border-radius: 8px; }
+  .desc { margin: 0; color: var(--muted); font-size: .92rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 0; font-size: .82rem; }
+  .facts dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; }
+  .facts dd { margin: 0; }
+  .more { margin-top: auto; color: var(--accent); text-decoration: none; font-weight: 600; font-size: .9rem; }
+</style>

@@ -1,0 +1,17 @@
+---
+import ListingPage from '../../components/ListingPage.astro';
+import { CLUBS, GENRES, slugify } from '../../data/clubs';
+export function getStaticPaths() {
+  return GENRES.map((g) => ({ params: { genero: slugify(g) }, props: { genre: g } }));
+}
+const { genre } = Astro.props;
+---
+<ListingPage
+  title={`Discotecas de ${genre} en Madrid`}
+  h1={`Dónde bailar ${genre} en Madrid`}
+  intro={`Discotecas y fiestas de ${genre} en Madrid, con los días en que pinchan este estilo.`}
+  clubs={CLUBS.filter((c) => c.genres.includes(genre))}
+  crumb={genre}
+  relatedTitle="Otros estilos"
+  related={GENRES.filter((g) => g !== genre).map((g) => ({ href: `/musica/${slugify(g)}/`, label: g }))}
+/>

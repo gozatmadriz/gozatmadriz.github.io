@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Aviso legal">
+  <h1>Aviso legal</h1>
+  <p class="note">Plantilla orientativa: revísala con un asesor legal y completa tus datos antes de publicar.</p>
+  <div class="legal">
+    <p>Titular: [TU NOMBRE O EMPRESA] · NIF: [NIF] · Contacto: {SITE.contactEmail}</p>
+    <p>{SITE.name} es un directorio informativo de ocio nocturno en Madrid. No vendemos entradas ni gestionamos los locales; la información (horarios, precios, sesiones) es orientativa y puede cambiar.</p>
+    <h2>Correcciones y retirada de fichas</h2>
+    <p>Si gestionas un local y quieres corregir o retirar su ficha, escríbenos a {SITE.contactEmail} y lo atenderemos en un plazo razonable.</p>
+    <h2>Enlaces de afiliado</h2>
+    <p>Algunos enlaces de compra de entradas pueden ser de afiliado: si compras a través de ellos podemos recibir una comisión, sin coste adicional para ti.</p>
+  </div>
+</Base>
+<style>.legal { max-width: 70ch; color: var(--muted); } .legal h2 { color: var(--text); }</style>

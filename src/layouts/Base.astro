@@ -1,0 +1,96 @@
+---
+import { SITE, DAYS } from '../data/site';
+interface Props { title: string; description?: string; jsonLd?: object }
+const { title, description = SITE.description, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${title} | ${SITE.name}`;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content="es_ES" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {SITE.adsenseClient && (
+    <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>
+  )}
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <style is:global>
+    :root {
+      --bg: #0d0b14; --surface: #17141f; --surface-2: #211c2c; --border: #2e2840;
+      --text: #f1eef8; --muted: #a59fb8; --accent: #ff3d8b; --accent-2: #8b5cf6; --star: #ffc24b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    header.site { border-bottom: 1px solid var(--border); background: rgba(13,11,20,.9); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); }
+    header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
+    .logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -.02em; }
+    .logo span { color: var(--accent); }
+    nav.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    nav.days a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 999px; font-size: .9rem; white-space: nowrap; }
+    nav.days a:hover { color: var(--text); background: var(--surface-2); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 28px 0 8px; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; }
+    .lead { color: var(--muted); margin: 0 0 20px; max-width: 65ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .chip { display: inline-block; font-size: .78rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); text-decoration: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; border: 0; cursor: pointer; }
+    .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .breadcrumbs { font-size: .85rem; color: var(--muted); margin-top: 20px; }
+    .breadcrumbs a { color: var(--muted); }
+    .note { font-size: .85rem; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); padding: 10px 14px; border-radius: 10px; }
+    footer.site { border-top: 1px solid var(--border); margin-top: 60px; padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+    footer.site .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+    footer.site a { color: var(--muted); text-decoration: none; display: block; padding: 2px 0; }
+    footer.site a:hover { color: var(--text); }
+    footer.site h3 { color: var(--text); font-size: .95rem; margin: 0 0 8px; }
+    @media (max-width: 720px) { header.site nav.days { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="/">Noche<span>Madrid</span></a>
+      <nav class="days" aria-label="Días">
+        {DAYS.map((d) => <a href={`/dia/${d.key}/`}>{d.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <slot />
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h3>{SITE.name}</h3>
+          <p>{SITE.tagline}. Horarios y precios orientativos: confirma siempre con el local.</p>
+        </div>
+        <div>
+          <h3>Por día</h3>
+          {DAYS.map((d) => <a href={`/dia/${d.key}/`}>Fiestas el {d.label.toLowerCase()}</a>)}
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <a href="/aviso-legal/">Aviso legal</a>
+          <a href="/privacidad/">Privacidad</a>
+          <a href="/cookies/">Cookies</a>
+          <a href={`mailto:${SITE.contactEmail}`}>¿Tienes un local? Contacta</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

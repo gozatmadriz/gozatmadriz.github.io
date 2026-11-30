@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ClubCard from '../../components/ClubCard.astro';
+import { CLUBS, slugify } from '../../data/clubs';
+import { DAYS, dayLabel } from '../../data/site';
+export function getStaticPaths() {
+  return CLUBS.map((c) => ({ params: { slug: c.slug }, props: { club: c } }));
+}
+const { club } = Astro.props;
+const byDay = DAYS.map((d) => ({ ...d, session: club.sessions.find((s) => s.day === d.key) }));
+const similar = CLUBS.filter((c) => c.slug !== club.slug && (c.zone === club.zone || c.genres.some((g) => club.genres.includes(g)))).slice(0, 3);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${club.name} ${club.address}`)}`;
+const dayCodes: Record<string, string> = { lunes: 'Monday', martes: 'Tuesday', miercoles: 'Wednesday', jueves: 'Thursday', viernes: 'Friday', sabado: 'Saturday', domingo: 'Sunday' };
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'NightClub',
+  name: club.name,
+  description: club.description,
+  address: { '@type': 'PostalAddress', streetAddress: club.address, addressLocality: 'Madrid', addressCountry: 'ES' },
+  priceRange: `desde ${club.priceFrom} €`,
+  openingHoursSpecification: club.sessions.map((s) => ({
+    '@type': 'OpeningHoursSpecification', dayOfWeek: dayCodes[s.day], opens: club.open, closes: club.close,
+  })),
+};
+// Solo incluir valoración en datos estructurados si son reseñas reales recogidas por ti
+if (club.rating !== null && !club.demo) {
+  jsonLd.aggregateRating = { '@type': 'AggregateRating', ratingValue: club.rating, reviewCount: club.reviews };
+}
+---
+<Base title={`${club.name}: horarios, precios y fiestas`} description={`${club.name} (${club.zone}, Madrid): ${club.description} Entrada desde ${club.priceFrom} €.`} jsonLd={jsonLd}>
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › <a href={`/zona/${slugify(club.zone)}/`}>{club.zone}</a> › {club.name}</nav>
+  <h1>{club.name}</h1>
+  <p class="meta">
+    <a href={`/zona/${slugify(club.zone)}/`}>{club.zone}</a> · {club.address}
+    {club.rating !== null && <> · <span class="star">★ {club.rating.toFixed(1)}</span> ({club.reviews} valoraciones)</>}
+  </p>
+  <p class="lead">{club.description}</p>
+  <div class="chips">{club.genres.map((g) => <a class="chip" href={`/musica/${slugify(g)}/`}>{g}</a>)}</div>
+
+  <div class="actions">
+    {club.ticketUrl && <a class="btn" href={club.ticketUrl} rel="sponsored nofollow noopener" target="_blank">Comprar entradas</a>}
+    <a class="btn ghost" href={mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+
+  <div class="info">
+    <div><span>Horario</span><strong>{club.open} – {club.close}</strong></div>
+    <div><span>Entrada desde</span><strong>{club.priceFrom} €{club.drinkIncluded ? ' con copa' : ''}</strong></div>
+    <div><span>Dress code</span><strong>{club.dressCode}</strong></div>
+    <div><span>Edad mínima</span><strong>+{club.minAge}</strong></div>
+  </div>
+
+  <AdSlot slot="top" />
+
+  <h2>Fiestas por día</h2>
+  <table class="week">
+    <tbody>
+      {byDay.map((d) => (
+        <tr class={d.session ? '' : 'closed'}>
+          <th><a href={`/dia/${d.key}/`}>{d.label}</a></th>
+          <td>{d.session ? <><strong>{d.session.name}</strong> · {d.session.music}</> : 'Cerrado'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  {similar.length > 0 && (
+    <>
+      <h2>Sitios parecidos</h2>
+      <div class="grid">{similar.map((c) => <ClubCard club={c} />)}</div>
+    </>
+  )}
+  <p class="note" style="margin-top:28px">Información orientativa: horarios y precios pueden cambiar. ¿Eres el local? <a href="/aviso-legal/">Solicita corregir tu ficha</a>.</p>
+</Base>
+<style>
+  .meta { color: var(--muted); margin: 0 0 12px; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .star { color: var(--star); font-weight: 700; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .info div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .info span { display: block; font-size: .75rem; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  .week { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; }
+  .week th, .week td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+  .week th { width: 120px; font-weight: 600; }
+  .week th a { text-decoration: none; }
+  .week tr.closed { color: var(--muted); }
+</style>

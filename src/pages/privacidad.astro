@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Política de privacidad">
+  <h1>Política de privacidad</h1>
+  <p class="note">Plantilla orientativa: revísala con un asesor legal y completa tus datos antes de publicar.</p>
+  <div class="legal">
+    <p>Responsable: [TU NOMBRE O EMPRESA], {SITE.contactEmail}.</p>
+    <p>No pedimos registro ni recogemos datos personales directamente. Usamos servicios de terceros (Google AdSense y analítica) que pueden tratar datos como tu dirección IP o identificadores de cookies, siempre según tu consentimiento.</p>
+    <h2>Tus derechos</h2>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {SITE.contactEmail}, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  </div>
+</Base>
+<style>.legal { max-width: 70ch; color: var(--muted); } .legal h2 { color: var(--text); }</style>

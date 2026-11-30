@@ -1,0 +1,40 @@
+---
+// Plantilla compartida para páginas SEO de listado (por día, zona o música)
+import Base from '../layouts/Base.astro';
+import ClubCard from './ClubCard.astro';
+import AdSlot from './AdSlot.astro';
+import type { Club } from '../data/clubs';
+import { SITE } from '../data/site';
+interface Props {
+  title: string; h1: string; intro: string; clubs: Club[]; day?: string;
+  crumb: string; related: { href: string; label: string }[]; relatedTitle: string;
+}
+const { title, h1, intro, clubs, day, crumb, related, relatedTitle } = Astro.props;
+const sorted = [...clubs].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: h1,
+  itemListElement: sorted.map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, url: new URL(`/discoteca/${c.slug}/`, Astro.site).toString(), name: c.name,
+  })),
+};
+---
+<Base title={title} description={`${intro} ${sorted.length} opciones con horarios, precios y valoraciones en ${SITE.name}.`} jsonLd={jsonLd}>
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › {crumb}</nav>
+  <h1>{h1}</h1>
+  <p class="lead">{intro}</p>
+  <AdSlot slot="top" />
+  {sorted.length ? (
+    <div class="grid">
+      {sorted.map((c, i) => (
+        <>
+          <ClubCard club={c} day={day} />
+          {i === 3 && <AdSlot slot="inFeed" />}
+        </>
+      ))}
+    </div>
+  ) : <p class="lead">Todavía no tenemos sitios aquí. ¡Vuelve pronto!</p>}
+  <h2>{relatedTitle}</h2>
+  <div class="chips">{related.map((r) => <a class="chip" href={r.href}>{r.label}</a>)}</div>
+</Base>
