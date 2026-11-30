@@ -1,0 +1,24 @@
+---
+import type { Club } from '../data/clubs';
+import { toMapClubs } from '../lib/toMapClub';
+interface Props { clubs: Club[]; height?: number; zoom?: number }
+const { clubs, height = 280, zoom } = Astro.props;
+const data = toMapClubs(clubs);
+---
+{data.length > 0 && (
+  <div class="minimap" style={`height:${height}px`} data-clubs={JSON.stringify(data)} data-zoom={zoom ?? ''}></div>
+)}
+<script>
+  import { createMap, pinIcon, popupHtml, L, type MapClub } from '../lib/map';
+  for (const el of document.querySelectorAll<HTMLElement>('.minimap')) {
+    const clubs: MapClub[] = JSON.parse(el.dataset.clubs!);
+    const map = createMap(el);
+    map.scrollWheelZoom.disable();
+    const markers = clubs.map((c) => L.marker([c.lat, c.lng], { icon: pinIcon() }).bindPopup(popupHtml(c)).addTo(map));
+    if (el.dataset.zoom) map.setView([clubs[0].lat, clubs[0].lng], +el.dataset.zoom);
+    else map.fitBounds(L.featureGroup(markers).getBounds().pad(0.25), { maxZoom: 16 });
+  }
+</script>
+<style>
+  .minimap { border-radius: 14px; border: 1px solid var(--border); overflow: hidden; margin: 8px 0 20px; background: #1a1a1a; }
+</style>

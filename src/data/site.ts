@@ -28,3 +28,12 @@ export const DAYS = [
 export type DayKey = (typeof DAYS)[number]['key'];
 
 export const dayLabel = (k: string) => DAYS.find((d) => d.key === k)?.label ?? k;
+
+// Mapa base: teselas de OpenStreetMap oscurecidas con CSS (clase .nm-dark en Base.astro).
+// La política de OSM permite uso moderado; con mucho tráfico, cambia a un proveedor
+// con clave (Stadia Maps "alidade_smooth_dark", MapTiler "dataviz-dark"…) y pon dark: false.
+export const MAP_TILES = {
+  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  dark: true,
+};

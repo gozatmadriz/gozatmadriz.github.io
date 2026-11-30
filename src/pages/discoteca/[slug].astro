@@ -2,41 +2,62 @@
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import ClubCard from '../../components/ClubCard.astro';
-import { CLUBS, slugify } from '../../data/clubs';
-import { DAYS, dayLabel } from '../../data/site';
+import MiniMap from '../../components/MiniMap.astro';
+import { CLUBS, slugify, fmt, fmtInt, RATINGS_DATE, mainRating } from '../../data/clubs';
+import { DAYS } from '../../data/site';
 export function getStaticPaths() {
   return CLUBS.map((c) => ({ params: { slug: c.slug }, props: { club: c } }));
 }
 const { club } = Astro.props;
-const byDay = DAYS.map((d) => ({ ...d, session: club.sessions.find((s) => s.day === d.key) }));
-const similar = CLUBS.filter((c) => c.slug !== club.slug && (c.zone === club.zone || c.genres.some((g) => club.genres.includes(g)))).slice(0, 3);
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${club.name} ${club.address}`)}`;
+const fullAddress = club.address.includes('Madrid') ? club.address : `${club.address}, Madrid`;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${club.name} ${fullAddress}`)}`;
+const similar = CLUBS
+  .filter((c) => c.slug !== club.slug && c.status !== 'dudosa' && (c.zone === club.zone || c.genres.some((g) => club.genres.includes(g))))
+  .sort((a, b) => Number(b.zone === club.zone) - Number(a.zone === club.zone) || mainRating(b) - mainRating(a))
+  .slice(0, 3);
 const dayCodes: Record<string, string> = { lunes: 'Monday', martes: 'Tuesday', miercoles: 'Wednesday', jueves: 'Thursday', viernes: 'Friday', sabado: 'Saturday', domingo: 'Sunday' };
+// Datos estructurados: sin aggregateRating (las notas son de terceros; Google no permite marcarlas como propias)
 const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': 'NightClub',
+  '@type': club.type === 'Bar musical' ? 'BarOrPub' : 'NightClub',
   name: club.name,
-  description: club.description,
-  address: { '@type': 'PostalAddress', streetAddress: club.address, addressLocality: 'Madrid', addressCountry: 'ES' },
-  priceRange: `desde ${club.priceFrom} €`,
-  openingHoursSpecification: club.sessions.map((s) => ({
-    '@type': 'OpeningHoursSpecification', dayOfWeek: dayCodes[s.day], opens: club.open, closes: club.close,
-  })),
+  description: club.music,
+  address: { '@type': 'PostalAddress', streetAddress: club.address, addressLocality: club.zone === 'Afueras' ? club.barrio : 'Madrid', addressCountry: 'ES' },
+  ...(club.lat !== null && { geo: { '@type': 'GeoCoordinates', latitude: club.lat, longitude: club.lng } }),
+  ...(club.daysComplete && club.days.length && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: club.days.map((d) => dayCodes[d]) } }),
 };
-// Solo incluir valoración en datos estructurados si son reseñas reales recogidas por ti
-if (club.rating !== null && !club.demo) {
-  jsonLd.aggregateRating = { '@type': 'AggregateRating', ratingValue: club.rating, reviewCount: club.reviews };
-}
+const statusText = { dudosa: 'Estado dudoso', 'sin-verificar': 'Datos sin verificar' } as const;
 ---
-<Base title={`${club.name}: horarios, precios y fiestas`} description={`${club.name} (${club.zone}, Madrid): ${club.description} Entrada desde ${club.priceFrom} €.`} jsonLd={jsonLd}>
+<Base title={`${club.name}: opiniones, precios y horario`} description={`${club.name} (${club.barrio ?? club.zone}, Madrid). ${club.music}.${club.google ? ` Nota en Google: ${fmt(club.google.rating)}.` : ''}`} jsonLd={jsonLd}>
   <nav class="breadcrumbs"><a href="/">Inicio</a> › <a href={`/zona/${slugify(club.zone)}/`}>{club.zone}</a> › {club.name}</nav>
   <h1>{club.name}</h1>
   <p class="meta">
-    <a href={`/zona/${slugify(club.zone)}/`}>{club.zone}</a> · {club.address}
-    {club.rating !== null && <> · <span class="star">★ {club.rating.toFixed(1)}</span> ({club.reviews} valoraciones)</>}
+    {club.type} · <a href={`/zona/${slugify(club.zone)}/`}>{club.barrio ?? club.zone}</a> · {club.address}
   </p>
-  <p class="lead">{club.description}</p>
-  <div class="chips">{club.genres.map((g) => <a class="chip" href={`/musica/${slugify(g)}/`}>{g}</a>)}</div>
+  {club.status !== 'abierta' && <p class="alert">⚠ {statusText[club.status]}. {club.warning ?? 'Confirma que sigue abierto antes de ir.'}</p>}
+  <p class="lead">{club.music}.</p>
+  <div class="chips">
+    {club.genres.map((g) => <a class="chip" href={`/musica/${slugify(g)}/`}>{g}</a>)}
+    {club.tags?.map((t) => <span class="chip">{t}</span>)}
+  </div>
+
+  <div class="ratings">
+    {club.google && (
+      <div class="score">
+        <span class="lbl">Google</span>
+        <span class="big">★ {fmt(club.google.rating)}</span>
+        <span class="sub">{club.google.reviews ? `${fmtInt(club.google.reviews)} reseñas` : 'Nº de reseñas n/d'}{club.google.note && ` · ${club.google.note}`}</span>
+      </div>
+    )}
+    {club.tripadvisor && (
+      <div class="score">
+        <span class="lbl">TripAdvisor</span>
+        <span class="big">★ {fmt(club.tripadvisor.rating)}</span>
+        <span class="sub">{club.tripadvisor.reviews ? `${fmtInt(club.tripadvisor.reviews)} opiniones` : ''}</span>
+      </div>
+    )}
+    {!club.google && !club.tripadvisor && <div class="score"><span class="lbl">Valoraciones</span><span class="sub">Aún no tenemos una nota fiable de este local.</span></div>}
+  </div>
 
   <div class="actions">
     {club.ticketUrl && <a class="btn" href={club.ticketUrl} rel="sponsored nofollow noopener" target="_blank">Comprar entradas</a>}
@@ -44,25 +65,37 @@ if (club.rating !== null && !club.demo) {
   </div>
 
   <div class="info">
-    <div><span>Horario</span><strong>{club.open} – {club.close}</strong></div>
-    <div><span>Entrada desde</span><strong>{club.priceFrom} €{club.drinkIncluded ? ' con copa' : ''}</strong></div>
-    <div><span>Dress code</span><strong>{club.dressCode}</strong></div>
-    <div><span>Edad mínima</span><strong>+{club.minAge}</strong></div>
+    <div><span>Entrada</span><strong>{club.priceFrom === null ? 'n/d' : club.priceFrom === 0 ? 'Gratis' : `Desde ${club.priceFrom} €`}</strong>{club.priceText && <small>{club.priceText}</small>}</div>
+    <div><span>Horario</span><strong>{club.hours ?? 'n/d'}</strong></div>
+    <div><span>Edad</span><strong>{club.age ?? 'Consultar (normalmente +18)'}</strong></div>
   </div>
+
+  {(club.warning && club.status === 'abierta') && <p class="alert">⚠ {club.warning}</p>}
+  {club.tip && <p class="tip">💡 {club.tip}</p>}
 
   <AdSlot slot="top" />
 
-  <h2>Fiestas por día</h2>
+  <h2>Días de apertura</h2>
   <table class="week">
     <tbody>
-      {byDay.map((d) => (
-        <tr class={d.session ? '' : 'closed'}>
-          <th><a href={`/dia/${d.key}/`}>{d.label}</a></th>
-          <td>{d.session ? <><strong>{d.session.name}</strong> · {d.session.music}</> : 'Cerrado'}</td>
-        </tr>
-      ))}
+      {DAYS.map((d) => {
+        const open = club.days.includes(d.key);
+        return (
+          <tr class={open ? 'open' : 'closed'}>
+            <th><a href={`/dia/${d.key}/`}>{d.label}</a></th>
+            <td>{open ? 'Abre' : club.daysComplete ? 'Cerrado' : 'Sin confirmar'}</td>
+          </tr>
+        );
+      })}
     </tbody>
   </table>
+
+  {club.lat !== null && (
+    <>
+      <h2>Ubicación</h2>
+      <MiniMap clubs={[club]} zoom={16} height={260} />
+    </>
+  )}
 
   {similar.length > 0 && (
     <>
@@ -70,19 +103,27 @@ if (club.rating !== null && !club.demo) {
       <div class="grid">{similar.map((c) => <ClubCard club={c} />)}</div>
     </>
   )}
-  <p class="note" style="margin-top:28px">Información orientativa: horarios y precios pueden cambiar. ¿Eres el local? <a href="/aviso-legal/">Solicita corregir tu ficha</a>.</p>
+  <p class="note" style="margin-top:28px">Valoraciones públicas a {RATINGS_DATE}, pueden haber cambiado. Información orientativa. ¿Gestionas este local? <a href="/aviso-legal/">Solicita corregir tu ficha</a>.</p>
 </Base>
 <style>
   .meta { color: var(--muted); margin: 0 0 12px; }
   .meta a { color: var(--accent); text-decoration: none; }
-  .star { color: var(--star); font-weight: 700; }
+  .alert { background: rgba(255, 194, 75, .1); border: 1px solid rgba(255, 194, 75, .35); color: var(--star); border-radius: 10px; padding: 10px 14px; font-size: .92rem; }
+  .tip { color: var(--muted); font-size: .92rem; }
+  .ratings { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+  .score { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; min-width: 160px; }
+  .score .lbl { font-size: .72rem; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+  .score .big { color: var(--star); font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+  .score .sub { color: var(--muted); font-size: .82rem; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
-  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .info div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-  .info span { display: block; font-size: .75rem; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .info div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .info span { font-size: .75rem; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  .info small { color: var(--muted); font-size: .8rem; }
   .week { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; }
   .week th, .week td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
   .week th { width: 120px; font-weight: 600; }
   .week th a { text-decoration: none; }
+  .week tr.open td { color: var(--accent); font-weight: 600; }
   .week tr.closed { color: var(--muted); }
 </style>

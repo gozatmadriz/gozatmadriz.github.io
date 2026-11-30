@@ -1,17 +1,21 @@
 ---
 import ListingPage from '../../components/ListingPage.astro';
+import MiniMap from '../../components/MiniMap.astro';
 import { CLUBS, ZONES, slugify } from '../../data/clubs';
 export function getStaticPaths() {
   return ZONES.map((z) => ({ params: { zona: slugify(z) }, props: { zone: z } }));
 }
 const { zone } = Astro.props;
+const clubs = CLUBS.filter((c) => c.zone === zone);
 ---
 <ListingPage
-  title={`Discotecas en ${zone}, Madrid`}
-  h1={`Discotecas y fiestas en ${zone}`}
-  intro={`Dónde salir de fiesta en ${zone} (Madrid): discotecas, días de apertura, precios y valoraciones.`}
-  clubs={CLUBS.filter((c) => c.zone === zone)}
+  title={`Discotecas en ${zone} (Madrid)`}
+  h1={`Discotecas en ${zone}`}
+  intro={`Dónde salir de fiesta en ${zone}: ${clubs.length} discotecas y salas con su nota, precio y días de apertura.`}
+  clubs={clubs}
   crumb={zone}
   relatedTitle="Otras zonas"
   related={ZONES.filter((z) => z !== zone).map((z) => ({ href: `/zona/${slugify(z)}/`, label: z }))}
-/>
+>
+  <MiniMap clubs={clubs} height={320} />
+</ListingPage>

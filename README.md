@@ -18,12 +18,16 @@ npm run build    # genera /dist listo para subir
   - `/zona/malasana/`, `/musica/techno/`
   - `/discoteca/<slug>/`, con datos estructurados `NightClub` de schema.org
 - `sitemap-index.xml`, `robots.txt`, `ads.txt`, canonical y Open Graph.
+- **Mapa** (`/mapa/`): ubicación del usuario, radio de 0,5 a 30 km, filtros por zona (centra el mapa en esa zona), día y música, y lista ordenada por distancia. También hay minimapas en cada ficha y en cada zona.
+- `/mejor-valoradas/` (ranking de Google, más de 500 reseñas) y `/cerradas/` (Opium, Fortuny, Teatro Barceló…).
 - Huecos de anuncio (`AdSlot`) listos para AdSense.
 - Plantillas de aviso legal, privacidad y cookies (hay que revisarlas y completarlas).
 
 ## Antes de publicar
 
-1. **Datos reales**: edita `src/data/clubs.ts`. Ahora mismo los locales son **ficticios**. No publiques valoraciones inventadas de negocios reales: usa reseñas de tus propios usuarios o una API con licencia, como Google Places, respetando sus condiciones.
+1. **Datos**: `src/data/clubs.ts` tiene 46 locales reales con sus valoraciones públicas a 30/11/2026. Los marcados como `sin-verificar` (Sala El Sol, Siroco, Café La Palma, Moby Dick) no tienen nota: confírmalos. Rellena `days` y `daysComplete` a medida que confirmes horarios. Cuantos más días estén confirmados, mejor funciona el filtro por día.
+   - **Coordenadas**: son aproximadas. Ejecuta `npm run geocode` (usa OpenStreetMap) y copia las que cambien mucho. Gayarre, Club Graf y The Host Club no salen en el mapa porque falta su dirección exacta.
+   - **Mapa base**: usa las teselas de OpenStreetMap oscurecidas con CSS. Su política solo permite un uso moderado, así que con tráfico real cámbialo en `MAP_TILES` (`src/data/site.ts`) por Stadia Maps o MapTiler (tienen plan gratuito o barato).
 2. **Dominio**: cambia `site` en `astro.config.mjs` y la URL de `public/robots.txt`.
 3. **Hosting gratis**: Cloudflare Pages, Netlify o Vercel. Conecta el repositorio, usa el comando de build `npm run build` y la carpeta de salida `dist`.
 4. **AdSense**: solicita la cuenta cuando tengas contenido real (unas 20–30 páginas útiles). Después rellena `adsenseClient` y `adSlots` en `src/data/site.ts` y tu ID en `public/ads.txt`.

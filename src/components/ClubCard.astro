@@ -1,52 +1,77 @@
 ---
 import type { Club } from '../data/clubs';
-import { dayLabel } from '../data/site';
-interface Props { club: Club; day?: string }
-const { club, day } = Astro.props;
-const session = day ? club.sessions.find((s) => s.day === day) : undefined;
-const days = club.sessions.map((s) => s.day);
+import { mainRating, fmt, fmtInt } from '../data/clubs';
+import { DAYS } from '../data/site';
+interface Props { club: Club; maybe?: boolean }
+const { club, maybe } = Astro.props;
+const daysText = club.days.length === 7
+  ? 'Todos los días'
+  : club.days.length
+    ? DAYS.filter((d) => club.days.includes(d.key)).map((d) => d.label.slice(0, 3)).join(' · ') + (club.daysComplete ? '' : ' +?')
+    : 'Sin confirmar';
+const r = club.google ?? club.tripadvisor;
+const src = club.google ? 'Google' : 'TripAdvisor';
 ---
 <article
   class="card"
-  data-days={days.join(',')}
+  data-slug={club.slug}
+  data-days={club.days.join(',')}
+  data-complete={club.daysComplete ? '1' : '0'}
   data-zone={club.zone}
   data-genres={club.genres.join(',')}
-  data-price={club.priceFrom}
-  data-rating={club.rating ?? 0}
+  data-price={club.priceFrom ?? ''}
+  data-rating={mainRating(club)}
+  data-reviews={r?.reviews ?? 0}
   data-name={club.name.toLowerCase()}
+  data-lat={club.lat ?? ''}
+  data-lng={club.lng ?? ''}
+  data-search={`${club.name} ${club.barrio ?? ''} ${club.zone} ${club.address} ${club.genres.join(' ')}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')}
 >
   <div class="top">
-    <span class="zone">{club.zone}</span>
-    {club.rating !== null ? (
-      <span class="rating" title={`${club.reviews} valoraciones`}>★ {club.rating.toFixed(1)} <small>({club.reviews})</small></span>
+    <span class="zone">{club.barrio ?? club.zone}</span>
+    {r ? (
+      <span class="rating" title={`Nota de ${src}`}>★ {fmt(r.rating)} {r.reviews && <small>({fmtInt(r.reviews)})</small>} <small class="src">{src === 'Google' ? 'G' : 'TA'}</small></span>
     ) : <span class="rating muted">Sin valoraciones</span>}
   </div>
   <h3><a href={`/discoteca/${club.slug}/`}>{club.name}</a></h3>
-  {session && <p class="session">🎉 {session.name} · {session.music}</p>}
-  <p class="desc">{club.description}</p>
+  {(club.status !== 'abierta' || maybe) && (
+    <div class="badges">
+      {club.status === 'dudosa' && <span class="badge warn">Estado dudoso</span>}
+      {club.status === 'sin-verificar' && <span class="badge warn">Sin verificar</span>}
+      {maybe && <span class="badge">Día sin confirmar</span>}
+    </div>
+  )}
+  <p class="desc">{club.music}</p>
   <div class="chips">
     {club.genres.map((g) => <span class="chip">{g}</span>)}
+    {club.tags?.map((t) => <span class="chip tag">{t}</span>)}
   </div>
   <dl class="facts">
-    <div><dt>Horario</dt><dd>{club.open}–{club.close}</dd></div>
-    <div><dt>Desde</dt><dd>{club.priceFrom} €{club.drinkIncluded ? ' + copa' : ''}</dd></div>
-    <div><dt>Abre</dt><dd>{days.map((d) => dayLabel(d).slice(0, 3)).join(' · ')}</dd></div>
+    <div><dt>Abre</dt><dd>{daysText}</dd></div>
+    <div><dt>Desde</dt><dd>{club.priceFrom === null ? 'n/d' : club.priceFrom === 0 ? 'Gratis' : `${club.priceFrom} €`}</dd></div>
+    <div class="dist" hidden><dt>Distancia</dt><dd></dd></div>
+    {club.age && <div><dt>Edad</dt><dd>{club.age.split(' ')[0]}</dd></div>}
   </dl>
   <a class="more" href={`/discoteca/${club.slug}/`}>Ver detalles →</a>
 </article>
 <style>
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s; }
   .card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
-  .top { display: flex; justify-content: space-between; font-size: .82rem; }
+  .top { display: flex; justify-content: space-between; gap: 8px; font-size: .82rem; }
   .zone { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-  .rating { color: var(--star); font-weight: 700; }
+  .rating { color: var(--star); font-weight: 700; white-space: nowrap; }
   .rating small, .muted { color: var(--muted); font-weight: 400; }
+  .src { font-size: .68rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 3px; margin-left: 2px; }
   h3 { margin: 0; font-size: 1.2rem; }
   h3 a { text-decoration: none; }
-  .session { margin: 0; font-size: .9rem; color: var(--text); background: var(--surface-2); padding: 6px 10px; border-radius: 8px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: .72rem; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+  .badge.warn { background: rgba(255, 194, 75, .12); color: var(--star); }
   .desc { margin: 0; color: var(--muted); font-size: .92rem; }
+  .chip.tag { border-color: rgba(139, 92, 246, .4); color: #c4b5fd; }
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 0; font-size: .82rem; }
   .facts dt { color: var(--muted); font-size: .72rem; text-transform: uppercase; }
   .facts dd { margin: 0; }
+  .facts .dist dd { color: var(--accent); font-weight: 700; }
   .more { margin-top: auto; color: var(--accent); text-decoration: none; font-weight: 600; font-size: .9rem; }
 </style>

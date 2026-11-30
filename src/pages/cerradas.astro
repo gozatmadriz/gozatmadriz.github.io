@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ClubCard from '../components/ClubCard.astro';
+import { CLOSED, CLUBS, RATINGS_DATE } from '../data/clubs';
+const doubtful = CLUBS.filter((c) => c.status === 'dudosa');
+---
+<Base title="Discotecas cerradas en Madrid (2026)" description="Opium, Fortuny, Teatro Barceló… Qué discotecas de Madrid han cerrado en 2025 y 2026 y cuáles tienen un estado dudoso.">
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › Cerradas</nav>
+  <h1>Discotecas cerradas en Madrid</h1>
+  <p class="lead">Antes de salir, comprueba que el sitio sigue abierto. Estos locales han cerrado o tienen un estado dudoso (actualizado a {RATINGS_DATE}).</p>
+  <div class="closed">
+    {CLOSED.map((c) => (
+      <article>
+        <div class="head"><h2>{c.name}</h2><span class="tag">Cerrada · {c.when}</span></div>
+        <p class="addr">{c.address}</p>
+        <p>{c.detail}</p>
+      </article>
+    ))}
+  </div>
+  <AdSlot slot="inFeed" />
+  <h2>Estado dudoso: confírmalo antes de ir</h2>
+  <div class="grid">{doubtful.map((c) => <ClubCard club={c} />)}</div>
+  <p style="margin-top:24px"><a class="btn" href="/">Ver discotecas abiertas</a></p>
+</Base>
+<style>
+  .closed { display: grid; gap: 12px; }
+  .closed article { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .head h2 { margin: 0; font-size: 1.15rem; }
+  .tag { font-size: .78rem; color: var(--accent); font-weight: 600; }
+  .addr { color: var(--muted); font-size: .88rem; margin: 2px 0 6px; }
+  .closed p:last-child { margin: 0; color: var(--muted); }
+</style>

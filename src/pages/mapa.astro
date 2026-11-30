@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CLUBS, ZONES, GENRES } from '../data/clubs';
+import { DAYS } from '../data/site';
+import { toMapClubs } from '../lib/toMapClub';
+const data = toMapClubs(CLUBS.filter((c) => c.status !== 'dudosa'));
+---
+<Base title="Mapa de discotecas cerca de ti en Madrid" description="Encuentra discotecas cerca de ti en Madrid: usa tu ubicación, elige un radio en kilómetros y filtra por día, zona y música.">
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › Mapa</nav>
+  <h1>Discotecas <span class="hl">cerca de ti</span></h1>
+  <p class="lead">Usa tu ubicación o toca el mapa para elegir un punto de partida, y ajusta el radio en kilómetros.</p>
+
+  <div class="layout">
+    <div class="map-col">
+      <div id="map" data-clubs={JSON.stringify(data)}></div>
+    </div>
+
+      <form class="panel" id="mf" onsubmit="return false">
+        <button type="button" class="btn locate" id="locate">📍 Usar mi ubicación</button>
+        <p class="origin" id="origin">Punto de partida: Puerta del Sol</p>
+
+        <label class="range">
+          <span>Radio <strong id="r-val">2 km</strong></span>
+          <input type="range" name="r" min="0.5" max="30" step="0.5" value="2" />
+        </label>
+
+        <div class="row">
+          <label>Zona
+            <select name="zone">
+              <option value="">Todas</option>
+              {ZONES.map((z) => <option value={z}>{z}</option>)}
+            </select>
+          </label>
+          <label>Día
+            <select name="day">
+              <option value="">Cualquiera</option>
+              {DAYS.map((d) => <option value={d.key}>{d.label}</option>)}
+            </select>
+          </label>
+          <label>Música
+            <select name="genre">
+              <option value="">Toda</option>
+              {GENRES.map((g) => <option value={g}>{g}</option>)}
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" name="sure" value="1" /> Solo con apertura confirmada ese día</label>
+      </form>
+
+      <div class="results">
+        <p class="count" id="m-count"></p>
+        <ol class="list" id="m-list"></ol>
+      </div>
+  </div>
+
+  <AdSlot slot="inFeed" />
+  <p class="note">Las ubicaciones son aproximadas. Algunos locales sin dirección exacta no aparecen en el mapa: búscalos en el <a href="/">listado</a>.</p>
+
+  <script>
+    import { createMap, pinIcon, meIcon, popupHtml, L, type MapClub } from '../lib/map';
+    import { km, fmtKm, locate, SOL } from '../lib/geo';
+
+    const el = document.getElementById('map')!;
+    const clubs: MapClub[] = JSON.parse(el.dataset.clubs!);
+    const form = document.getElementById('mf') as HTMLFormElement;
+    const list = document.getElementById('m-list')!;
+    const count = document.getElementById('m-count')!;
+    const originEl = document.getElementById('origin')!;
+    const rVal = document.getElementById('r-val')!;
+    const btn = document.getElementById('locate') as HTMLButtonElement;
+
+    const map = createMap(el, [SOL.lat, SOL.lng], 14);
+    let origin = { ...SOL };
+    const meMarker = L.marker([origin.lat, origin.lng], { icon: meIcon(), zIndexOffset: 1000 }).addTo(map);
+    const circle = L.circle([origin.lat, origin.lng], { radius: 2000, color: '#ff3d8b', weight: 1.5, fillColor: '#ff3d8b', fillOpacity: 0.07 }).addTo(map);
+    const markers = new Map(clubs.map((c) => [c.slug, L.marker([c.lat, c.lng], { icon: pinIcon(true) }).addTo(map)]));
+
+    // Restaurar filtros desde la URL
+    const params = new URLSearchParams(location.search);
+    for (const f of form.elements as any) if (f.name && params.has(f.name)) f.type === 'checkbox' ? (f.checked = true) : (f.value = params.get(f.name));
+
+    function setOrigin(p: { lat: number; lng: number }, label: string, fit = true) {
+      origin = p;
+      meMarker.setLatLng([p.lat, p.lng]);
+      circle.setLatLng([p.lat, p.lng]);
+      originEl.textContent = `Punto de partida: ${label}`;
+      update(fit);
+    }
+
+    function update(fit = false) {
+      const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const r = Number(f.r);
+      rVal.textContent = `${r.toLocaleString('es-ES')} km`;
+      circle.setRadius(r * 1000);
+      const rows = clubs
+        .map((c) => ({ c, d: km(origin, c) }))
+        .filter(({ c }) => {
+          if (f.zone && c.zone !== f.zone) return false;
+          if (f.genre && !c.genres.includes(f.genre)) return false;
+          if (f.day && !c.days.includes(f.day) && (f.sure || c.complete)) return false;
+          return true;
+        });
+      const inRange = rows.filter((x) => x.d <= r).sort((a, b) => a.d - b.d);
+      const ok = new Set(inRange.map((x) => x.c.slug));
+      const visible = new Set(rows.map((x) => x.c.slug));
+      for (const c of clubs) {
+        const m = markers.get(c.slug)!;
+        if (!visible.has(c.slug)) { m.remove(); continue; }
+        m.addTo(map).setIcon(pinIcon(ok.has(c.slug))).setZIndexOffset(ok.has(c.slug) ? 500 : 0)
+          .bindPopup(popupHtml(c, fmtKm(km(origin, c))));
+      }
+      count.textContent = inRange.length
+        ? `${inRange.length} ${inRange.length === 1 ? 'sitio' : 'sitios'} a menos de ${r.toLocaleString('es-ES')} km`
+        : `Nada a menos de ${r.toLocaleString('es-ES')} km con estos filtros. Amplía el radio.`;
+      list.innerHTML = '';
+      for (const { c, d } of inRange) {
+        const li = document.createElement('li');
+        const maybe = f.day && !c.days.includes(f.day);
+        li.innerHTML = `
+          <button type="button" class="item">
+            <span class="d">${fmtKm(d)}</span>
+            <span class="main"><strong></strong><small></small></span>
+            <span class="rt">${c.rating ? '★ ' + c.rating.toLocaleString('es-ES', { minimumFractionDigits: 1 }) : ''}</span>
+          </button>`;
+        li.querySelector('strong')!.textContent = c.name;
+        li.querySelector('small')!.textContent = `${c.barrio ?? c.zone} · ${c.genres.slice(0, 3).join(', ')}${maybe ? ' · día sin confirmar' : ''}`;
+        li.querySelector('button')!.addEventListener('click', () => {
+          map.flyTo([c.lat, c.lng], 16, { duration: 0.6 });
+          markers.get(c.slug)!.openPopup();
+          if (matchMedia('(max-width: 900px)').matches) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        list.appendChild(li);
+      }
+      if (fit) map.flyToBounds(circle.getBounds(), { duration: 0.6, padding: [20, 20] });
+      const qs = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'r' && v === '2')));
+      history.replaceState(null, '', qs.toString() ? `?${qs}` : location.pathname);
+    }
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; btn.textContent = 'Buscando…';
+      try { setOrigin(await locate(), 'tu ubicación'); btn.textContent = '📍 Ubicación actualizada'; }
+      catch (e) { originEl.textContent = `${(e as Error).message}. Toca el mapa para elegir un punto.`; btn.textContent = '📍 Usar mi ubicación'; }
+      finally { btn.disabled = false; }
+    });
+    map.on('click', (e: L.LeafletMouseEvent) => setOrigin({ lat: e.latlng.lat, lng: e.latlng.lng }, 'punto elegido en el mapa', false));
+
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'zone' && t.value) {
+        // Buscador por zonas: centra el punto de partida en la zona elegida
+        const zc = clubs.filter((c) => c.zone === t.value);
+        const lat = zc.reduce((s, c) => s + c.lat, 0) / zc.length;
+        const lng = zc.reduce((s, c) => s + c.lng, 0) / zc.length;
+        const far = Math.max(...zc.map((c) => km({ lat, lng }, c)));
+        (form.elements.namedItem('r') as HTMLInputElement).value = String(Math.min(30, Math.max(1, Math.ceil(far * 2 + 0.5) / 2)));
+        setOrigin({ lat, lng }, t.value);
+      } else update(t.name === 'r');
+    });
+
+    update();
+  </script>
+</Base>
+
+<style>
+  .hl { color: var(--accent); }
+  .layout { display: grid; grid-template-columns: 1fr 380px; grid-template-areas: "map panel" "map results"; grid-template-rows: auto 1fr; column-gap: 16px; align-items: start; }
+  .map-col { grid-area: map; position: sticky; top: 76px; }
+  .panel { grid-area: panel; }
+  .results { grid-area: results; }
+  #map { height: calc(100vh - 110px); min-height: 420px; border-radius: 14px; border: 1px solid var(--border); background: #1a1a1a; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .locate { width: 100%; }
+  .locate:disabled { opacity: .7; }
+  .origin { margin: -4px 0 0; font-size: .85rem; color: var(--muted); }
+  .range span { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .range strong { color: var(--accent); font-size: .95rem; text-transform: none; }
+  .range input { width: 100%; accent-color: var(--accent); margin-top: 6px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .row label { display: flex; flex-direction: column; font-size: .72rem; color: var(--muted); gap: 4px; text-transform: uppercase; letter-spacing: .04em; min-width: 0; }
+  .row select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; font-size: .9rem; width: 100%; }
+  .check { font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .check input { accent-color: var(--accent); }
+  .count { color: var(--muted); font-size: .9rem; margin: 14px 2px 8px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .list :global(.item) { width: 100%; display: grid; grid-template-columns: 62px 1fr auto; gap: 10px; align-items: center; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); cursor: pointer; font: inherit; }
+  .list :global(.item:hover) { border-color: var(--accent-2); }
+  .list :global(.d) { color: var(--accent); font-weight: 700; font-size: .9rem; }
+  .list :global(.main) { display: flex; flex-direction: column; min-width: 0; }
+  .list :global(.main small) { color: var(--muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .list :global(.rt) { color: var(--star); font-weight: 700; font-size: .88rem; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; grid-template-areas: "panel" "map" "results"; }
+    .map-col { position: static; margin-top: 12px; }
+    #map { height: 55vh; min-height: 320px; }
+  }
+</style>

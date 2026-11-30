@@ -1,16 +1,18 @@
 ---
-// Plantilla compartida para páginas SEO de listado (por día, zona o música)
+// Plantilla compartida para páginas SEO de listado (por día, zona, música…)
 import Base from '../layouts/Base.astro';
 import ClubCard from './ClubCard.astro';
 import AdSlot from './AdSlot.astro';
-import type { Club } from '../data/clubs';
+import { mainRating, RATINGS_DATE, type Club } from '../data/clubs';
 import { SITE } from '../data/site';
 interface Props {
-  title: string; h1: string; intro: string; clubs: Club[]; day?: string;
-  crumb: string; related: { href: string; label: string }[]; relatedTitle: string;
+  title: string; h1: string; intro: string; clubs: Club[]; maybe?: Club[]; maybeTitle?: string;
+  crumb: string; related: { href: string; label: string }[]; relatedTitle: string; keepOrder?: boolean;
 }
-const { title, h1, intro, clubs, day, crumb, related, relatedTitle } = Astro.props;
-const sorted = [...clubs].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+const { title, h1, intro, clubs, maybe = [], maybeTitle, crumb, related, relatedTitle, keepOrder } = Astro.props;
+const byRating = (a: Club, b: Club) => mainRating(b) - mainRating(a);
+const sorted = keepOrder ? clubs : [...clubs].sort(byRating);
+const maybeSorted = [...maybe].sort(byRating);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -20,21 +22,30 @@ const jsonLd = {
   })),
 };
 ---
-<Base title={title} description={`${intro} ${sorted.length} opciones con horarios, precios y valoraciones en ${SITE.name}.`} jsonLd={jsonLd}>
+<Base title={title} description={`${intro} ${sorted.length} opciones con valoraciones, precios y mapa en ${SITE.name}.`} jsonLd={jsonLd}>
   <nav class="breadcrumbs"><a href="/">Inicio</a> › {crumb}</nav>
   <h1>{h1}</h1>
   <p class="lead">{intro}</p>
+  <slot />
   <AdSlot slot="top" />
   {sorted.length ? (
     <div class="grid">
       {sorted.map((c, i) => (
         <>
-          <ClubCard club={c} day={day} />
-          {i === 3 && <AdSlot slot="inFeed" />}
+          <ClubCard club={c} />
+          {i === 5 && <AdSlot slot="inFeed" />}
         </>
       ))}
     </div>
-  ) : <p class="lead">Todavía no tenemos sitios aquí. ¡Vuelve pronto!</p>}
+  ) : <p class="lead">Todavía no hay locales confirmados aquí.</p>}
+  {maybeSorted.length > 0 && (
+    <>
+      <h2>{maybeTitle}</h2>
+      <p class="lead">No tenemos sus días confirmados: compruébalo en su web o redes antes de ir.</p>
+      <div class="grid">{maybeSorted.map((c) => <ClubCard club={c} maybe />)}</div>
+    </>
+  )}
+  <p class="note" style="margin-top:28px">Valoraciones públicas de Google y TripAdvisor a {RATINGS_DATE}. Información orientativa.</p>
   <h2>{relatedTitle}</h2>
   <div class="chips">{related.map((r) => <a class="chip" href={r.href}>{r.label}</a>)}</div>
 </Base>

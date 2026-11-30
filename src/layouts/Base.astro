@@ -56,7 +56,29 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
     footer.site a { color: var(--muted); text-decoration: none; display: block; padding: 2px 0; }
     footer.site a:hover { color: var(--text); }
     footer.site h3 { color: var(--text); font-size: .95rem; margin: 0 0 8px; }
-    @media (max-width: 720px) { header.site nav.days { display: none; } }
+    header.site .logo { flex-shrink: 0; }
+    header.site nav.days { margin-left: auto; }
+    .nav-map { text-decoration: none; font-weight: 600; font-size: .9rem; padding: 7px 14px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; }
+    /* Mapa (Leaflet) */
+    .leaflet-container { background: #1a1a1a; font: inherit; }
+    .nm-dark { filter: invert(1) hue-rotate(200deg) brightness(.85) contrast(.9) saturate(.35); }
+    .nm-pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 4px rgba(255, 61, 139, .25), 0 4px 10px rgba(0,0,0,.5); }
+    .nm-pin.off { background: #4a4360; border-color: #8a83a0; box-shadow: none; opacity: .75; transform: rotate(-45deg) scale(.75); }
+    .nm-me { width: 20px; height: 20px; border-radius: 50%; background: #3b9bff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(59, 155, 255, .3); }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+    .leaflet-popup-content { margin: 12px 14px; }
+    .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+    .nm-pop { display: flex; flex-direction: column; gap: 3px; font-size: .88rem; min-width: 170px; }
+    .nm-pop strong { font-size: 1rem; }
+    .nm-pop small, .nm-pop-genres { color: var(--muted); }
+    .nm-pop-zone { color: var(--accent); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .nm-star { color: var(--star); font-weight: 700; }
+    .nm-pop a { color: var(--accent); font-weight: 600; text-decoration: none; margin-top: 4px; }
+    .leaflet-bar a { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .leaflet-bar a:hover { background: var(--surface-2); color: var(--text); }
+    .leaflet-control-attribution { background: rgba(13,11,20,.75) !important; color: var(--muted); }
+    .leaflet-control-attribution a { color: var(--muted); }
+    @media (max-width: 860px) { header.site nav.days { display: none; } .nav-map { margin-left: auto; } }
   </style>
 </head>
 <body>
@@ -66,6 +88,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
       <nav class="days" aria-label="Días">
         {DAYS.map((d) => <a href={`/dia/${d.key}/`}>{d.label}</a>)}
       </nav>
+      <a class="nav-map" href="/mapa/">🗺 Mapa</a>
     </div>
   </header>
   <main class="wrap">
@@ -87,6 +110,8 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
           <a href="/aviso-legal/">Aviso legal</a>
           <a href="/privacidad/">Privacidad</a>
           <a href="/cookies/">Cookies</a>
+          <a href="/cerradas/">Discotecas cerradas</a>
+          <a href="/mejor-valoradas/">Mejor valoradas</a>
           <a href={`mailto:${SITE.contactEmail}`}>¿Tienes un local? Contacta</a>
         </div>
       </div>

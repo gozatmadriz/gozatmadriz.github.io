@@ -1,0 +1,18 @@
+---
+import ListingPage from '../components/ListingPage.astro';
+import { CLUBS, ZONES, slugify } from '../data/clubs';
+// Solo locales abiertos con nota de Google y más de 500 reseñas (volumen fiable)
+const top = CLUBS.filter((c) => c.status === 'abierta' && c.google && (c.google.reviews ?? 0) > 500)
+  .sort((a, b) => b.google!.rating - a.google!.rating || (b.google!.reviews ?? 0) - (a.google!.reviews ?? 0))
+  .slice(0, 12);
+---
+<ListingPage
+  title="Las discotecas mejor valoradas de Madrid"
+  h1="Las discotecas mejor valoradas de Madrid"
+  intro="Ranking por nota de Google, solo con locales abiertos y más de 500 reseñas, para que la nota sea fiable."
+  clubs={top}
+  keepOrder
+  crumb="Mejor valoradas"
+  relatedTitle="Por zona"
+  related={ZONES.map((z) => ({ href: `/zona/${slugify(z)}/`, label: z }))}
+/>
