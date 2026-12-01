@@ -1,0 +1,209 @@
+---
+// Guía para búsquedas tipo "dónde salir por Madrid" / "dónde salir de fiesta en Madrid".
+// Todo el contenido numérico sale de los datos de la web, así que se actualiza solo.
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import EventCard from '../components/EventCard.astro';
+import { CLUBS, ZONES, GENRES, slugify, mainRating, fmt, fmtInt, RATINGS_DATE, type Club } from '../data/clubs';
+import { DAYS, SITE } from '../data/site';
+import { upcoming } from '../lib/upcoming';
+import { madridToday, longDate } from '../lib/dates';
+
+const open = CLUBS.filter((c) => c.status === 'abierta');
+const year = madridToday().slice(0, 4);
+const rated = (list: Club[]) => list.filter((c) => c.google && (c.google.reviews ?? 0) >= 300).sort((a, b) => mainRating(b) - mainRating(a));
+
+// Cómo es cada zona (texto editorial)
+const ZONE_TEXT: Record<string, string> = {
+  'Centro': 'El corazón de la noche: Sol, Huertas, Gran Vía, Ópera y La Latina. Aquí están los clásicos como Kapital, Joy Eslava o Medias Puri, salas de todos los estilos y mucho público internacional. Todo se recorre andando y hay metro y búhos para volver.',
+  'Malasaña y Tribunal': 'El barrio alternativo: indie, rock, pop de los 2000 y electrónica en salas pequeñas. Ideal para empezar en un bar musical y acabar en un club sin coger transporte.',
+  'Chueca y Colón': 'El barrio LGTBIQ+ de Madrid y uno de los más animados cualquier día de la semana: pop, house, shows drag y clubs más exclusivos hacia Colón y Recoletos.',
+  'Chamberí': 'Ambiente más local y algo más arreglado: discotecas comerciales y salas de fiestas en Almagro y Ríos Rosas, con mucho tardeo los fines de semana.',
+  'Salamanca y Retiro': 'La zona premium: clubs de puerta selectiva y dress code en la Milla de Oro y Castellana, y Florida Park dentro del Retiro. Ve arreglado.',
+  'Tetuán y Chamartín': 'Azca y Cuatro Caminos: discotecas grandes de música comercial y latina, alguna terraza y salas para público adulto.',
+  'Moncloa y Argüelles': 'La zona universitaria: entradas más baratas, jueves muy animados y música de los 80, 90 y reguetón.',
+  'Ciudad Lineal': 'Ambiente de barrio con música latina y pachanga, lejos de las aglomeraciones del centro.',
+  'Afueras': 'Fabrik (Humanes de Madrid) es la gran catedral del techno y la electrónica: fiestas de más de 12 horas en varias salas. Necesitas coche, taxi o bus especial.',
+};
+
+const zones = ZONES.map((z) => {
+  const list = open.filter((c) => c.zone === z);
+  const prices = list.map((c) => c.priceFrom).filter((p): p is number => typeof p === 'number' && p > 0);
+  const genres = [...new Set(list.flatMap((c) => c.genres))].slice(0, 5);
+  return { zone: z, count: list.length, top: rated(list).slice(0, 3), extra: list.filter((c) => !rated(list).slice(0, 3).includes(c)).slice(0, 4), minPrice: prices.length ? Math.min(...prices) : null, genres };
+});
+
+const byDay = DAYS.map((d) => ({ ...d, n: open.filter((c) => c.days.includes(d.key)).length }));
+const best = rated(open).slice(0, 5);
+const prices = open.map((c) => c.priceFrom).filter((p): p is number => typeof p === 'number' && p > 0).sort((a, b) => a - b);
+const medianPrice = prices.length ? prices[Math.floor(prices.length / 2)] : null;
+const nextParties = upcoming().slice(0, 4);
+const thursday = open.filter((c) => c.days.includes('jueves')).map((c) => c.name);
+const lgtb = open.filter((c) => c.tags?.includes('LGTBIQ+')).map((c) => c.name);
+const cheap = open.filter((c) => c.priceFrom !== null && c.priceFrom <= 10).map((c) => c.name).slice(0, 5);
+
+const faqs = [
+  {
+    q: '¿Dónde salir de fiesta en Madrid?',
+    a: `Las zonas con más ambiente son el Centro (Sol, Huertas, Gran Vía y La Latina), Malasaña para indie y rock, Chueca para ambiente LGTBIQ+ y pop, Salamanca para clubs exclusivos y Moncloa para fiesta universitaria. Para techno de gran formato, Fabrik, en Humanes. Las discotecas mejor valoradas en Google ahora mismo son ${best.slice(0, 3).map((c) => `${c.name} (${fmt(c.google!.rating)})`).join(', ')}.`,
+  },
+  {
+    q: '¿Cuál es la mejor zona para salir por Madrid?',
+    a: 'Depende de lo que busques: el Centro tiene más variedad y lo puedes recorrer andando; Malasaña, ambiente alternativo y precios más bajos; Chueca, la noche más animada entre semana; y Salamanca, discotecas arregladas con puerta selectiva.',
+  },
+  {
+    q: '¿Cuánto cuesta entrar en una discoteca de Madrid?',
+    a: `La entrada suele costar entre 10 y 25 € y muchas veces incluye una copa${medianPrice ? `; en nuestra lista, el precio "desde" más habitual es de unos ${medianPrice} €` : ''}. En noches especiales como Nochevieja sube a 40–85 €. ${cheap.length ? `Opciones económicas: ${cheap.join(', ')}.` : ''} Comprar la entrada anticipada suele ser más barato y evita colas.`,
+  },
+  {
+    q: '¿Qué discotecas abren los jueves en Madrid?',
+    a: `El jueves es la noche universitaria de Madrid. Con apertura confirmada los jueves: ${thursday.slice(0, 8).join(', ')}. Consulta la lista completa en nuestra página de discotecas abiertas el jueves.`,
+  },
+  {
+    q: '¿A qué hora se sale de fiesta en Madrid?',
+    a: 'Se cena tarde, se sale de bares a partir de las 23:00 y las discotecas se llenan entre la 1:00 y las 2:00. La mayoría cierra a las 6:00, y muchas entradas anticipadas solo incluyen copa si entras antes de la 1:00 o la 1:30.',
+  },
+  {
+    q: '¿Dónde salir por Madrid si eres LGTBIQ+?',
+    a: `Chueca es el epicentro, con bares y clubs abiertos toda la semana${lgtb.length ? ` como ${lgtb.join(', ')}` : ''}. También hay fiestas queer en salas del centro.`,
+  },
+  {
+    q: '¿Qué necesito para entrar en una discoteca de Madrid?',
+    a: 'El DNI o pasaporte físico (no vale una foto), tener la edad mínima de esa fiesta (normalmente +18, a veces +21 o +25) y, en los clubs de Salamanca y Castellana, cumplir el dress code. Ir en grupos mixtos y con la entrada comprada ayuda en las puertas más exigentes.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: `Dónde salir por Madrid: guía de zonas y discotecas (${year})`,
+    description: `Guía para salir de fiesta en Madrid: las mejores zonas, ${open.length} discotecas con su nota, precios y qué abre cada día.`,
+    inLanguage: 'es-ES', dateModified: madridToday(),
+    author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base
+  title="Dónde salir por Madrid"
+  fullTitle={`Dónde salir por Madrid de fiesta (${year}): zonas, discotecas y planes | ${SITE.name}`}
+  description={`¿Dónde salir por Madrid? Las mejores zonas para salir de fiesta, ${open.length} discotecas con su nota en Google, precios, qué abre cada día y las próximas fiestas.`}
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › Dónde salir por Madrid</nav>
+  <h1>Dónde salir por Madrid de fiesta</h1>
+  <p class="lead">Guía {year} para salir de noche en Madrid: qué zona elegir según tu plan, las discotecas mejor valoradas de cada barrio, cuánto cuesta la entrada y qué abre cada día. Actualizada a {longDate(madridToday())}.</p>
+
+  <div class="quick">
+    <a href="/" class="q"><strong>Qué abre hoy</strong><span>Discotecas por día, zona y música</span></a>
+    <a href="/fiestas/" class="q"><strong>Próximas fiestas</strong><span>Con entradas a la venta</span></a>
+    <a href="/mapa/" class="q"><strong>Cerca de mí</strong><span>Mapa con radio en km</span></a>
+  </div>
+
+  <h2>Las discotecas mejor valoradas de Madrid</h2>
+  <ol class="top">
+    {best.map((c) => (
+      <li>
+        <a href={`/discoteca/${c.slug}/`}><strong>{c.name}</strong></a>
+        <span class="muted"> · {c.barrio ?? c.zone} · {c.genres.slice(0, 3).join(', ')}</span>
+        <span class="star">★ {fmt(c.google!.rating)}</span><span class="muted"> ({fmtInt(c.google!.reviews!)} reseñas)</span>
+      </li>
+    ))}
+  </ol>
+  <p class="muted small">Nota de Google con al menos 300 reseñas, a {RATINGS_DATE}. <a href="/mejor-valoradas/">Ver el ranking completo</a>.</p>
+
+  <AdSlot slot="top" />
+
+  <h2>Mejores zonas para salir por Madrid</h2>
+  <div class="zones">
+    {zones.filter((z) => z.count > 0).map((z) => (
+      <section class="zone">
+        <h3><a href={`/zona/${slugify(z.zone)}/`}>{z.zone}</a></h3>
+        <p class="meta">{z.count} {z.count === 1 ? 'local' : 'locales'}{z.minPrice !== null && ` · entrada desde ${z.minPrice === 0 ? 'gratis' : `${z.minPrice} €`}`} · {z.genres.join(', ')}</p>
+        <p>{ZONE_TEXT[z.zone]}</p>
+        {(z.top.length > 0 || z.extra.length > 0) && (
+          <p class="picks">
+            <span class="muted">Dónde ir: </span>
+            {[...z.top, ...z.extra].slice(0, 4).map((c, i, arr) => (
+              <>
+                <a href={`/discoteca/${c.slug}/`}>{c.name}</a>{c.google && <span class="star sm"> ★{fmt(c.google.rating)}</span>}{i < arr.length - 1 && ', '}
+              </>
+            ))}
+          </p>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <h2>Dónde salir en Madrid cada día de la semana</h2>
+  <div class="days">
+    {byDay.map((d) => (
+      <a class="day" href={`/dia/${d.key}/`}>
+        <strong>{d.label}</strong>
+        <span>{d.n > 0 ? `${d.n} con apertura confirmada` : 'Ver opciones'}</span>
+      </a>
+    ))}
+  </div>
+  <p>El <strong>jueves</strong> es la noche universitaria; <strong>viernes y sábado</strong> abre prácticamente todo; el <strong>domingo</strong> hay tardeos y afters, y entre semana la vida está en Chueca, Malasaña y el Centro.</p>
+
+  {nextParties.length > 0 && (
+    <>
+      <h2>Próximas fiestas en Madrid</h2>
+      <div class="evs">{nextParties.map((e) => <EventCard event={e} />)}</div>
+      <p><a href="/fiestas/">Ver todas las fiestas con entradas →</a></p>
+    </>
+  )}
+
+  <h2>Por estilo de música</h2>
+  <div class="chips">{GENRES.map((g) => <a class="chip" href={`/musica/${slugify(g)}/`}>Dónde bailar {g.toLowerCase()} en Madrid</a>)}</div>
+
+  <AdSlot slot="inFeed" />
+
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq">
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+
+  <p class="note" style="margin-top:28px">Información orientativa elaborada por {SITE.name} a partir de las valoraciones públicas de Google y TripAdvisor y de las webs de venta de entradas. Confirma horarios y precios con el local antes de ir.</p>
+</Base>
+<style>
+  .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 10px; }
+  .q { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; text-decoration: none; display: flex; flex-direction: column; gap: 2px; }
+  .q:hover { border-color: var(--accent-2); }
+  .q strong { color: var(--accent); }
+  .q span, .muted { color: var(--muted); }
+  .small { font-size: .88rem; }
+  .top { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .top li::marker { color: var(--accent); font-weight: 700; }
+  .top a { text-decoration: none; }
+  .top a:hover strong { color: var(--accent); }
+  .star { color: var(--star); font-weight: 700; margin-left: 8px; }
+  .star.sm { margin-left: 0; font-size: .85rem; }
+  .zones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+  .zone { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .zone h3 { margin: 0 0 2px; font-size: 1.15rem; }
+  .zone h3 a { text-decoration: none; }
+  .zone h3 a:hover { color: var(--accent); }
+  .zone .meta { margin: 0 0 8px; color: var(--accent); font-size: .82rem; font-weight: 600; }
+  .zone p { margin: 0 0 8px; color: var(--muted); font-size: .93rem; }
+  .zone .picks { color: var(--text); margin: 0; }
+  .zone .picks a { color: var(--text); }
+  .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .day { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-decoration: none; display: flex; flex-direction: column; }
+  .day:hover { border-color: var(--accent-2); }
+  .day span { color: var(--muted); font-size: .82rem; }
+  .evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; }
+  .faq { display: flex; flex-direction: column; gap: 8px; }
+  .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--muted); margin: 10px 0 2px; }
+</style>

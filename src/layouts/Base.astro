@@ -1,9 +1,11 @@
 ---
 import { SITE, DAYS } from '../data/site';
-interface Props { title: string; description?: string; jsonLd?: object }
-const { title, description = SITE.description, jsonLd } = Astro.props;
+interface Props { title: string; description?: string; jsonLd?: object | object[]; fullTitle?: string }
+const { title, description = SITE.description, jsonLd, fullTitle: forcedTitle } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const fullTitle = forcedTitle ?? (title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${title} | ${SITE.name}`);
+const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}og.png`, Astro.site);
+const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
 <html lang="es">
@@ -14,7 +16,17 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {import.meta.env.PUBLIC_PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+  {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+  <meta name="theme-color" content="#0d0b14" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -24,7 +36,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
   {SITE.adsenseClient && (
     <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>
   )}
-  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {ldList.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <style is:global>
     :root {
       --bg: #0d0b14; --surface: #17141f; --surface-2: #211c2c; --border: #2e2840;
@@ -114,6 +126,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
         <div>
           <h3>Fiestas</h3>
           <a href="/fiestas/">Próximas fiestas</a>
+          <a href="/donde-salir-en-madrid/">Dónde salir por Madrid</a>
           <a href="/favoritos/">Tus favoritas</a>
           <h3 style="margin-top:14px">Por día</h3>
           {DAYS.map((d) => <a href={`/dia/${d.key}/`}>Fiestas el {d.label.toLowerCase()}</a>)}

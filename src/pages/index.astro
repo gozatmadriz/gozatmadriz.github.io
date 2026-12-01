@@ -8,9 +8,17 @@ import EventCard from '../components/EventCard.astro';
 import { upcoming } from '../lib/upcoming';
 const nextParties = upcoming().slice(0, 4);
 const sorted = [...CLUBS].sort((a, b) => mainRating(b) - mainRating(a));
-const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.toString() };
+const home = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).toString();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: 'Goza T Madriz', url: home, inLanguage: 'es-ES',
+    description: SITE.description,
+    potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${home}?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
+  },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: home, logo: new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`, Astro.site).toString() },
+];
 ---
-<Base title={SITE.name} jsonLd={jsonLd}>
+<Base title={SITE.name} fullTitle={`Dónde salir de fiesta en Madrid hoy: discotecas, fiestas y mapa | ${SITE.name}`} jsonLd={jsonLd}>
   <h1>¿Dónde salir de fiesta en Madrid <span class="hl" id="today-label">hoy</span>?</h1>
   <p class="lead">{CLUBS.length} discotecas y salas de Madrid con su nota en Google y TripAdvisor. Filtra por día, zona, música y precio, o busca las que tienes cerca. Sin registros.</p>
 
@@ -100,8 +108,15 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   <div class="chips">{ZONES.map((z) => <a class="chip" href={`/zona/${slugify(z)}/`}>Discotecas en {z}</a>)}</div>
   <h2>Explora por música</h2>
   <div class="chips">{GENRES.map((g) => <a class="chip" href={`/musica/${slugify(g)}/`}>{g} en Madrid</a>)}</div>
+  <section class="seo">
+    <h2>¿Dónde salir por Madrid esta noche?</h2>
+    <p>{SITE.name} reúne en un solo sitio las <strong>discotecas de Madrid</strong> con su nota en Google y TripAdvisor, las <strong>fiestas con entradas a la venta</strong> y un <strong>mapa para encontrar las que tienes cerca</strong>. Elige el día, la zona (Centro, Malasaña, Chueca, Salamanca, Moncloa…) o el estilo de música (reguetón, techno, indie, latino, comercial) y verás al momento qué abre y cuánto cuesta entrar.</p>
+    <p>¿No sabes por dónde empezar? Lee nuestra <a href="/donde-salir-en-madrid/">guía de dónde salir por Madrid</a>, con las mejores zonas para salir de fiesta y las discotecas mejor valoradas de cada barrio.</p>
+  </section>
+
   <h2>Más guías</h2>
   <div class="chips">
+    <a class="chip" href="/donde-salir-en-madrid/">Dónde salir por Madrid: guía de zonas</a>
     <a class="chip" href="/mejor-valoradas/">Las discotecas mejor valoradas</a>
     <a class="chip" href="/cerradas/">Discotecas cerradas en Madrid</a>
     <a class="chip" href="/mapa/">Mapa de discotecas cerca de ti</a>
@@ -198,6 +213,12 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
 
 <style>
   .hl { color: var(--accent); }
+  .seo { margin-top: 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; }
+  .seo h2 { margin-top: 0; }
+  .seo p { color: var(--muted); max-width: 80ch; margin: 0 0 10px; }
+  .seo p:last-child { margin-bottom: 0; }
+  .seo strong { color: var(--text); font-weight: 600; }
+  .seo a { color: var(--accent); }
   .strip { margin-top: 22px; }
   .strip-h { display: flex; justify-content: space-between; align-items: baseline; }
   .strip-h h2 { margin: 0 0 12px; }

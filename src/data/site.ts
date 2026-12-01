@@ -3,7 +3,9 @@ export const SITE = {
   name: 'GozaTmadriz',
   tagline: 'Fiestas y discotecas en Madrid, día a día',
   description:
-    'Encuentra qué discotecas y fiestas abren hoy en Madrid. Filtra por día, zona, estilo de música, precio y valoración.',
+    '¿Dónde salir de fiesta en Madrid? Discotecas abiertas hoy, fiestas con entradas, valoraciones de Google y mapa por zonas. Gratis y sin registro.',
+  // Código de verificación de Google Search Console (solo el valor de content="…")
+  googleVerification: '',
   // ID de editor de Google AdSense (ca-pub-XXXXXXXXXXXXXXXX). Vacío = se muestran huecos de prueba.
   adsenseClient: '',
   // IDs de bloques de anuncio (data-ad-slot) que crees en AdSense

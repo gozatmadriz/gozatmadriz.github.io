@@ -69,8 +69,6 @@ jobs:
             echo "BASE_PATH=/$REPO" >> "$GITHUB_ENV"
           fi
       - run: npm run build
-        env:
-          PUBLIC_PREVIEW: "1"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
