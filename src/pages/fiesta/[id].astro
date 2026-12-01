@@ -14,8 +14,9 @@ const { event: e } = Astro.props as { event: PartyEvent };
 const club = CLUBS.find((c) => c.slug === e.club)!;
 const more = upcoming(eventsOf(club.slug)).filter((x) => x.id !== e.id).slice(0, 4);
 const buyUrl = e.ticketUrl ?? e.infoUrl;
-const month = +e.date.slice(5, 7);
-const startIso = e.start ? `${e.date}T${e.start}:00${month >= 4 && month <= 10 ? '+02:00' : '+01:00'}` : e.date;
+const realDate = e.start && e.start < '08:00' ? new Date(Date.parse(`${e.date}T12:00:00Z`) + 864e5).toISOString().slice(0, 10) : e.date;
+const month = +realDate.slice(5, 7);
+const startIso = e.start ? `${realDate}T${e.start}:00${month >= 4 && month <= 10 ? '+02:00' : '+01:00'}` : e.date;
 // Datos estructurados de evento (Google los muestra en búsquedas de fiestas)
 const jsonLd = {
   '@context': 'https://schema.org',

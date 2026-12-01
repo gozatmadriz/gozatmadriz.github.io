@@ -172,7 +172,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       }
       maybeWrap.hidden = maybe.length === 0;
       count.textContent = f.day
-        ? `${sure.length} ${sure.length === 1 ? 'abre' : 'abren'} ${LABELS[f.day]} seguro${maybe.length ? ` · ${maybe.length} salas mejor valoradas más abajo` : ''}`
+        ? `${sure.length} con apertura confirmada ${LABELS[f.day]}${maybe.length ? ` · ${maybe.length} salas más abajo` : ''}`
         : `${sure.length} ${sure.length === 1 ? 'sitio' : 'sitios'}`;
       empty.hidden = sure.length + maybe.length > 0;
       label.textContent = !f.day ? 'esta semana' : f.day === madridNightKey() ? 'hoy' : LABELS[f.day];

@@ -73,7 +73,7 @@ export const CLUBS: Club[] = [
     genres: ['Techno', 'House', 'Electrónica'], music: 'Techno, electro, house y funk; club de electrónica desde 1999',
     days: ['jueves', 'sabado'], daysComplete: true, hours: 'También vísperas de festivo',
     priceFrom: 25, priceText: '25–38 € con copa; más con cabezas de cartel',
-    google: { rating: 3.8, reviews: 906 }, tripadvisor: { rating: 3.5, reviews: 23 }, ticketUrl: 'https://xceed.me/es/madrid/venue/mondo-disko', status: 'abierta',
+    google: { rating: 3.8, reviews: 906 }, tripadvisor: { rating: 3.5, reviews: 23 }, status: 'abierta',
     tip: 'Algunas fichas antiguas aún muestran su vieja dirección de Barceló 11.',
   },
   {
@@ -123,15 +123,15 @@ export const CLUBS: Club[] = [
   },
   {
     slug: 'cafe-berlin', name: 'Café Berlín', type: 'Sala', zone: 'Centro', barrio: 'Ópera',
-    address: 'C. de Jacometrezo 4', lat: 40.42040, lng: -3.70620,
+    address: 'Costanilla de los Ángeles 20', lat: 40.41959, lng: -3.70794,
     genres: ['Pop', 'Rock'], tags: ['Conciertos'], music: 'Concierto y club', days: [], daysComplete: false, priceFrom: null,
     tripadvisor: { rating: 4.2, reviews: 276 }, status: 'abierta',
   },
   {
     slug: 'commo', name: 'Commo', type: 'Discoteca', zone: 'Centro', barrio: 'Sol',
-    address: 'C. de Espoz y Mina 22', lat: 40.41575, lng: -3.70215,
+    address: 'C. de Espoz y Mina 22', lat: 40.41532, lng: -3.70240,
     genres: ['Comercial'], music: 'Discoteca del centro', days: [], daysComplete: false, priceFrom: null,
-    tripadvisor: { rating: 4.0, reviews: 173 }, status: 'abierta',
+    tripadvisor: { rating: 4.0, reviews: 173 }, ticketUrl: 'https://feverup.com/m/257747', status: 'abierta',
   },
   {
     slug: 'thundercat-club', name: 'ThunderCat Club', type: 'Discoteca', zone: 'Centro', barrio: 'Alonso Martínez',
@@ -141,9 +141,9 @@ export const CLUBS: Club[] = [
   },
   {
     slug: 'sala-el-sol', name: 'Sala El Sol', type: 'Sala', zone: 'Centro', barrio: 'Gran Vía',
-    address: 'C. de los Jardines 3', lat: 40.41900, lng: -3.70210,
+    address: 'C. de los Jardines 3', lat: 40.41895, lng: -3.70187,
     genres: ['Indie', 'Rock', 'Pop'], tags: ['Conciertos'], music: 'Sala histórica de la Movida: conciertos y club después',
-    days: [], daysComplete: false, priceFrom: null, status: 'sin-verificar',
+    days: [], daysComplete: false, priceFrom: null, status: 'abierta',
   },
 
   // ───────── Malasaña y Tribunal ─────────
@@ -163,9 +163,9 @@ export const CLUBS: Club[] = [
   },
   {
     slug: 'siroco', name: 'Siroco', type: 'Sala', zone: 'Malasaña y Tribunal', barrio: 'Noviciado',
-    address: 'C. de San Dimas 3', lat: 40.42640, lng: -3.70660,
+    address: 'C. de San Dimas 3', lat: 40.42691, lng: -3.70774,
     genres: ['Indie', 'Pop', 'Electrónica'], tags: ['Conciertos'], music: 'Conciertos y sesiones de club indie/pop',
-    days: [], daysComplete: false, priceFrom: null, status: 'sin-verificar',
+    days: [], daysComplete: false, priceFrom: null, status: 'abierta',
   },
   {
     slug: 'cafe-la-palma', name: 'Café La Palma', type: 'Sala', zone: 'Malasaña y Tribunal', barrio: 'Malasaña',
@@ -376,11 +376,43 @@ export const CLUBS: Club[] = [
   // ───────── Afueras ─────────
   {
     slug: 'fabrik', name: 'Fabrik', type: 'Discoteca', zone: 'Afueras', barrio: 'Humanes de Madrid',
-    address: 'Av. de la Industria 82, Humanes de Madrid', lat: 40.25310, lng: -3.82920,
+    address: 'Av. de la Industria 82, Humanes de Madrid', lat: 40.26546, lng: -3.84049,
     genres: ['Techno', 'Electrónica'], tags: ['Macroclub', 'Terraza'], music: 'Techno, trance y electrónica de gran formato; varias salas y terraza',
     days: [], daysComplete: false, priceFrom: 20, priceText: 'Unos 20–30 €',
-    google: { rating: 4.4, reviews: 12363 }, ticketUrl: 'https://feverup.com/madrid/fabrik', status: 'abierta',
+    google: { rating: 4.4, reviews: 12363 }, status: 'abierta',
     tip: 'A unos 25 km del centro: necesitas coche o taxi. En TripAdvisor las opiniones están muy divididas.',
+  },
+
+  // ───────── Salas añadidas por sus fiestas a la venta (dic. 2026) ─────────
+  {
+    slug: 'sala-morocco', name: 'Sala Morocco', type: 'Discoteca', zone: 'Malasaña y Tribunal', barrio: 'Noviciado',
+    address: 'C. del Marqués de Leganés 7', lat: 40.42209, lng: -3.70735,
+    genres: ['Latino', 'Comercial', 'Años 80-90'], music: 'Sala histórica de la Movida con fiestas temáticas y latinas',
+    days: [], daysComplete: false, priceFrom: 13, status: 'abierta',
+  },
+  {
+    slug: 'sala-la-riviera', name: 'Sala La Riviera', type: 'Sala', zone: 'Centro', barrio: 'Madrid Río',
+    address: 'P.º Bajo de la Virgen del Puerto s/n', lat: 40.41300, lng: -3.72215,
+    genres: ['Electrónica', 'Rock', 'Pop'], tags: ['Conciertos'], music: 'Gran sala de conciertos junto al Manzanares con fiestas y sesiones de club',
+    days: [], daysComplete: false, priceFrom: null, status: 'abierta',
+  },
+  {
+    slug: 'areia', name: 'Areia Club', type: 'Discoteca', zone: 'Chueca y Colón', barrio: 'Chueca',
+    address: 'C. de Hortaleza 92', lat: 40.42452, lng: -3.69807,
+    genres: ['House', 'Comercial'], tags: ['Chill out'], music: 'Chill out de día y club de noche, con ambiente internacional',
+    days: [], daysComplete: false, priceFrom: null, status: 'abierta',
+  },
+  {
+    slug: 'ella-sky-bar', name: 'Ella Sky Bar', type: 'Bar musical', zone: 'Centro', barrio: 'Gran Vía',
+    address: 'Gran Vía 42, planta 10', lat: 40.42058, lng: -3.70518,
+    genres: ['Comercial'], tags: ['Azotea', 'Vistas'], music: 'Azotea con DJ y vistas a la Gran Vía',
+    days: [], daysComplete: false, priceFrom: null, status: 'abierta',
+  },
+  {
+    slug: 'sala-strong', name: 'Sala Strong', type: 'Discoteca', zone: 'Centro', barrio: 'Callao',
+    address: 'C. de los Trujillos 7', lat: 40.41880, lng: -3.70747,
+    genres: ['House', 'Techno'], tags: ['LGTBIQ+'], music: 'Club del centro con fiestas queer de house y techno',
+    days: [], daysComplete: false, priceFrom: null, status: 'abierta',
   },
 ];
 

@@ -33,9 +33,12 @@ export function eventToVevent(e: PartyEvent, pageUrl: string) {
   const club = CLUBS.find((c) => c.slug === e.club);
   const lines = ['BEGIN:VEVENT', `UID:${e.id}@nochemadrid`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`];
   if (e.start) {
-    const endDate = e.end && e.end <= e.start ? addDays(e.date, 1) : e.date;
-    lines.push(`DTSTART;TZID=Europe/Madrid:${compact(e.date)}T${e.start.replace(':', '')}00`);
-    lines.push(`DTEND;TZID=Europe/Madrid:${compact(e.end ? endDate : addDays(e.date, 1))}T${(e.end ?? '06:00').replace(':', '')}00`);
+    // Una fiesta "del 31" que empieza a la 01:00 empieza en realidad el día 1
+    const startDate = e.start < '08:00' ? addDays(e.date, 1) : e.date;
+    const end = e.end ?? '06:00';
+    const endDate = end > e.start ? startDate : addDays(startDate, 1);
+    lines.push(`DTSTART;TZID=Europe/Madrid:${compact(startDate)}T${e.start.replace(':', '')}00`);
+    lines.push(`DTEND;TZID=Europe/Madrid:${compact(endDate)}T${end.replace(':', '')}00`);
   } else {
     lines.push(`DTSTART;VALUE=DATE:${compact(e.date)}`, `DTEND;VALUE=DATE:${compact(addDays(e.date, 1))}`);
   }
