@@ -23,6 +23,24 @@ npm run build    # genera /dist listo para subir
 - Huecos de anuncio (`AdSlot`) listos para AdSense.
 - Plantillas de aviso legal, privacidad y cookies (hay que revisarlas y completarlas).
 
+## Robot de fiestas (automático)
+
+Dos veces al día (06:23 y 17:23, hora de Madrid) GitHub ejecuta `scripts/update-events.ts`:
+
+1. Recorre las categorías de fiesta de Fever en Madrid (discotecas, Nochevieja, Navidad, Halloween…).
+2. Abre cada evento y comprueba que **hay entradas a la venta**, que la fecha es futura y que la sala está en `src/data/clubs.ts`.
+3. Añade las fiestas nuevas, quita las agotadas o pasadas y actualiza el precio del tramo actual en `src/data/events-auto.json`.
+4. Guarda los cambios en el repositorio y vuelve a publicar la web.
+
+Si Fever falla o cambia su diseño, el robot **no toca nada** y la web se publica con las fiestas que ya había.
+
+- **Ver qué ha hecho:** pestaña *Actions* → ejecución "Publicar web" → resumen (fiestas nuevas, retiradas y salas que aún no están en la web).
+- **Lanzarlo a mano:** *Actions* → "Publicar web" → *Run workflow*.
+- **Probarlo en local:** `npx tsx scripts/update-events.ts --dry-run`
+- **Fiestas que no están en Fever:** añádelas a `MANUAL_EVENTS` en `src/data/events.ts`.
+- **Mejorar un título o descripción:** edítalo en `events-auto.json`; el robot lo respeta.
+- **Ignorar una ficha de Fever:** añade su número a `IGNORE_MIDS` en el script.
+
 ## Antes de publicar
 
 1. **Datos**: `src/data/clubs.ts` tiene 46 locales reales con sus valoraciones públicas a 30/11/2026. Los marcados como `sin-verificar` (Sala El Sol, Siroco, Café La Palma, Moby Dick) no tienen nota: confírmalos. Rellena `days` y `daysComplete` a medida que confirmes horarios. Cuantos más días estén confirmados, mejor funciona el filtro por día.

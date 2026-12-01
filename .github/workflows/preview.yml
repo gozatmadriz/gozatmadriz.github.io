@@ -1,42 +1,65 @@
-# Vista previa en GitHub Pages: https://heector2.github.io/gozatmadriz/
-# Se publica sola en cada push a main. Marcada con noindex para que Google no la indexe.
-name: Vista previa (GitHub Pages)
+# Publica la web en GitHub Pages: https://heector2.github.io/gozatmadriz/
+#
+# - En cada push a main: compila y publica.
+# - Dos veces al día (automático): el robot busca fiestas nuevas en Fever,
+#   quita las agotadas o pasadas, guarda los cambios en el repo y publica.
+# - También se puede lanzar a mano: pestaña Actions → "Publicar web" → Run workflow,
+#   o con un commit cuyo mensaje incluya [robot].
+name: Publicar web
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Reconstruir cada día a las 06:17 (hora UTC) para quitar las fiestas pasadas
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '23 5 * * *'   # 06:23 en Madrid (invierno)
+    - cron: '23 16 * * *'  # 17:23 en Madrid (invierno)
 
 permissions:
-  contents: read
+  contents: write   # el robot guarda las fiestas nuevas en el repo
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      - name: Robot de fiestas (Fever)
+        id: robot
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[robot]')
+        continue-on-error: true   # si Fever falla, se publica igual con las fiestas que ya había
+        run: npx tsx scripts/update-events.ts
+
+      - name: Guardar fiestas nuevas en el repositorio
+        if: steps.robot.outcome == 'success' && steps.robot.outputs.changed == 'true'
+        run: |
+          git config user.name "robot-de-fiestas"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/events-auto.json
+          git commit -m "Robot: actualizar fiestas ($(TZ=Europe/Madrid date +'%d/%m/%Y %H:%M'))"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - run: npm run build
         env:
           SITE_URL: https://heector2.github.io
           BASE_PATH: /gozatmadriz
           PUBLIC_PREVIEW: "1"
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

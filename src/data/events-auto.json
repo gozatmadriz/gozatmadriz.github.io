@@ -1,0 +1,833 @@
+{
+  "updatedAt": "2026-12-01T13:11:07.674Z",
+  "source": "fever",
+  "events": [
+    {
+      "id": "siroco-el-bloke-perreo-clandestino-2026-12-02",
+      "club": "siroco",
+      "title": "El Bloke Perreo Clandestino",
+      "date": "2026-12-02",
+      "start": "23:59",
+      "end": "05:00",
+      "priceFrom": 12,
+      "age": "+18",
+      "description": "Una sesión de dj sets con Geniu555, Biokarlito y Valensk8",
+      "tags": [
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/863501",
+      "source": "https://feverup.com/m/863501",
+      "mid": "863501",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-dance-afrika-dj-mois-dj-chris-rose-2026-12-03",
+      "club": "cafe-berlin",
+      "title": "Dance Afrika • Dj Mois & Dj Chris Rose",
+      "date": "2026-12-03",
+      "start": "23:45",
+      "end": "05:30",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "Una sesión de dj con afrobeat, amapiano y sonidos afrohouse 🥁 La percusión africana se une a ritmos de música negra",
+      "tags": [
+        "Afro"
+      ],
+      "ticketUrl": "https://feverup.com/m/863514",
+      "source": "https://feverup.com/m/863514",
+      "mid": "863514",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-antipop-2026-12-03",
+      "club": "siroco",
+      "title": "AntiPop",
+      "date": "2026-12-03",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "Una cita de música electrónica con Unibaser, Hugo Thiel e Isasti.Zip 🌙 Cinco horas y un minuto para vivir la noche en Siroco",
+      "tags": [
+        "Indie",
+        "Pop"
+      ],
+      "ticketUrl": "https://feverup.com/m/863385",
+      "source": "https://feverup.com/m/863385",
+      "mid": "863385",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-strong-kinyxx-fetish-2026-12-04",
+      "club": "sala-strong",
+      "title": "KINYXX: Fet!sh Edition",
+      "date": "2026-12-04",
+      "start": "23:00",
+      "priceFrom": 17,
+      "age": "+18",
+      "description": "Noche queer-fetish de house a techno, con dress code atrevido.",
+      "tags": [
+        "House",
+        "Techno",
+        "LGTBIQ+"
+      ],
+      "ticketUrl": "https://feverup.com/m/504135",
+      "source": "https://feverup.com/m/504135",
+      "mid": "504135",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-la-ropa-2026-12-04",
+      "club": "cafe-berlin",
+      "title": "La Ropa",
+      "date": "2026-12-04",
+      "start": "23:45",
+      "end": "06:00",
+      "priceFrom": 10,
+      "priceText": "Entrada sin bebida (+ gastos)",
+      "age": "+18",
+      "lineup": "Miguel Agnes & Sasa Yagüe",
+      "tags": [
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/857350",
+      "source": "https://feverup.com/m/857350",
+      "mid": "857350",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-el-sol-guacamayo-tropical-2026-12-04",
+      "club": "sala-el-sol",
+      "title": "Guacamayo Tropical",
+      "date": "2026-12-04",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 16,
+      "priceText": "Entrada + copa, 14 € + gastos (1.er tramo)",
+      "age": "+18",
+      "tags": [
+        "Latino",
+        "Tropical"
+      ],
+      "ticketUrl": "https://feverup.com/m/851954",
+      "source": "https://feverup.com/m/851954",
+      "mid": "851954",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-code-23-aniversario-2026-12-05",
+      "club": "fabrik",
+      "title": "CODE 23 aniversario: La Trilogía (3.ª parte)",
+      "date": "2026-12-05",
+      "start": "18:00",
+      "end": "06:00",
+      "priceFrom": 45,
+      "priceText": "Precio del tramo actual; sube según se agotan",
+      "age": "+18",
+      "lineup": "Cloudy, Ben Sims, CHLÄR, Dax J, Oguz, 999999999, Colin Benders",
+      "description": "Cierre de la trilogía del 23.º aniversario de CODE: más de 12 horas de techno en cinco salas.",
+      "tags": [
+        "Techno",
+        "Aniversario",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/664040",
+      "source": "https://feverup.com/m/664040",
+      "mid": "664040",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-jazzy-club-2026-12-05",
+      "club": "cafe-berlin",
+      "title": "Jazzy Club",
+      "date": "2026-12-05",
+      "start": "23:45",
+      "end": "06:00",
+      "priceFrom": 10,
+      "priceText": "Entrada sin bebida (+ gastos)",
+      "lineup": "Dorian Paic, Álvaro Medina, Dhermida, Manu Rochina",
+      "tags": [
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/857313",
+      "source": "https://feverup.com/m/857313",
+      "mid": "857313",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-reverie-2026-12-05",
+      "club": "siroco",
+      "title": "Reverie",
+      "date": "2026-12-05",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 16,
+      "priceText": "Entrada + consumición",
+      "age": "+18",
+      "tags": [
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/836136",
+      "source": "https://feverup.com/m/836136",
+      "mid": "836136",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-minuendo-2026-12-05",
+      "club": "siroco",
+      "title": "Minuendo Nights",
+      "date": "2026-12-05",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 16,
+      "priceText": "Entrada + consumición",
+      "age": "+18",
+      "tags": [
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/843634",
+      "source": "https://feverup.com/m/843634",
+      "mid": "843634",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "la-riviera-hospitality-30-2026-12-05",
+      "club": "sala-la-riviera",
+      "title": "Hospitality 30th Anniversary",
+      "date": "2026-12-05",
+      "priceFrom": 23,
+      "priceText": "Tramo 3",
+      "description": "La fiesta de drum & bass de Hospital Records celebra 30 años en Madrid.",
+      "tags": [
+        "Drum & Bass",
+        "Aniversario",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/768487",
+      "source": "https://feverup.com/m/768487",
+      "mid": "768487",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-morocco-rumba-colombiana-2026-12-06",
+      "club": "sala-morocco",
+      "title": "Rumba Colombiana: Día de las Velitas",
+      "date": "2026-12-06",
+      "start": "20:00",
+      "priceFrom": 13,
+      "priceText": "Entrada + copa",
+      "tags": [
+        "Latino",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/850244",
+      "source": "https://feverup.com/m/850244",
+      "mid": "850244",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-lescat-night-2026-12-06",
+      "club": "cafe-berlin",
+      "title": "Lescat Night",
+      "date": "2026-12-06",
+      "start": "23:45",
+      "end": "06:00",
+      "priceFrom": 10,
+      "priceText": "Entrada sin bebida (+ gastos)",
+      "lineup": "Demattei, Gino Gentili, Nahuel Farina b2b Nico Spina",
+      "tags": [
+        "House",
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/857355",
+      "source": "https://feverup.com/m/857355",
+      "mid": "857355",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-citrus-only-acid-2026-12-06",
+      "club": "siroco",
+      "title": "Citrus Only Acid",
+      "date": "2026-12-06",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 16,
+      "priceText": "Entrada + consumición",
+      "age": "+18",
+      "tags": [
+        "Techno",
+        "Acid"
+      ],
+      "ticketUrl": "https://feverup.com/m/843447",
+      "source": "https://feverup.com/m/843447",
+      "mid": "843447",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-nowner-club-2026-12-07",
+      "club": "siroco",
+      "title": "Nowner Club",
+      "date": "2026-12-07",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 12,
+      "priceText": "Entrada sin consumición, válida hasta la 1:30",
+      "age": "+18",
+      "tags": [
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/852105",
+      "source": "https://feverup.com/m/852105",
+      "mid": "852105",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-10",
+      "club": "cafe-berlin",
+      "title": "Dance Afrika • Dj Mois & Dj MBA",
+      "date": "2026-12-10",
+      "start": "23:45",
+      "end": "05:30",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "Una sesión de dj entre afrobeat, electronic, electronica y world 🥁 El amapiano, afrohouse y afrobeats se unen a la percusión africana",
+      "tags": [
+        "Afro"
+      ],
+      "ticketUrl": "https://feverup.com/m/863468",
+      "source": "https://feverup.com/m/863468",
+      "mid": "863468",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-el-sol-mimis-2026-12-10",
+      "club": "sala-el-sol",
+      "title": "Mimi's",
+      "date": "2026-12-10",
+      "start": "23:59",
+      "end": "05:30",
+      "priceFrom": 11,
+      "priceText": "Entrada + copa, 10 € + gastos (1.er tramo)",
+      "age": "+18",
+      "tags": [
+        "Pop",
+        "Indie"
+      ],
+      "ticketUrl": "https://feverup.com/m/857391",
+      "source": "https://feverup.com/m/857391",
+      "mid": "857391",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-raw-17-2026-12-10",
+      "club": "siroco",
+      "title": "Raw #17",
+      "date": "2026-12-10",
+      "start": "23:59",
+      "end": "05:00",
+      "priceFrom": 10,
+      "priceText": "Entrada + consumición",
+      "age": "+18",
+      "tags": [
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/857466",
+      "source": "https://feverup.com/m/857466",
+      "mid": "857466",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-err-itmo-2026-12-11",
+      "club": "siroco",
+      "title": "ERR.ITMO",
+      "date": "2026-12-11",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 14,
+      "age": "+18",
+      "description": "🎛️ Una sesión de música electrónica y cultura de club llegada de Bilbao",
+      "tags": [
+        "Techno",
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/863538",
+      "source": "https://feverup.com/m/863538",
+      "mid": "863538",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-el-sol-la-vaina-presenta-hallaca-soundtrack-2026-12-11",
+      "club": "sala-el-sol",
+      "title": "LA VAINA presenta HALLACA SOUNDTRACK",
+      "date": "2026-12-11",
+      "priceFrom": 17,
+      "age": "+18",
+      "description": "Una party temática con latin_tropical, reggaeton y sabor caribeño 🎄 Canciones navideñas, gaitas y éxitos de ayer y hoy 🫔 Ata hallacas, afronta el reto del tequeño y…",
+      "tags": [
+        "Reggaeton",
+        "Latino",
+        "Afro"
+      ],
+      "ticketUrl": "https://feverup.com/m/863601",
+      "source": "https://feverup.com/m/863601",
+      "mid": "863601",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-ruta-del-bacalao-2026-12-12",
+      "club": "independance-club",
+      "title": "Tardeo La Ruta del Bacalao",
+      "date": "2026-12-12",
+      "start": "17:00",
+      "end": "23:30",
+      "priceFrom": 11,
+      "priceText": "Entrada preferente sin cola con 1 copa",
+      "age": "+18",
+      "description": "Fiesta homenaje a la Ruta del Bacalao, de tarde.",
+      "tags": [
+        "Tardeo",
+        "Remember",
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/843804",
+      "source": "https://feverup.com/m/843804",
+      "mid": "843804",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-squalo-club-2026-12-12",
+      "club": "siroco",
+      "title": "Squalo Club",
+      "date": "2026-12-12",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 14,
+      "priceText": "Entrada con consumición",
+      "age": "+18",
+      "tags": [
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/857483",
+      "source": "https://feverup.com/m/857483",
+      "mid": "857483",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-17",
+      "club": "cafe-berlin",
+      "title": "Dance Afrika • Dj Mois & Dj MBA",
+      "date": "2026-12-17",
+      "start": "23:45",
+      "end": "05:30",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "Una sesión de dj que reúne sonidos africanos y música urbana",
+      "tags": [
+        "Reggaeton",
+        "Afro"
+      ],
+      "ticketUrl": "https://feverup.com/m/863524",
+      "source": "https://feverup.com/m/863524",
+      "mid": "863524",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-masters-of-hardcore-2026-12-19",
+      "club": "fabrik",
+      "title": "Masters of Hardcore 2026",
+      "date": "2026-12-19",
+      "start": "18:00",
+      "end": "06:00",
+      "priceFrom": 38,
+      "age": "+18",
+      "description": "13 horas de hardcore y uptempo en más de 4 áreas, con la marca de referencia del género.",
+      "tags": [
+        "Hardcore",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/590386",
+      "source": "https://feverup.com/m/590386",
+      "mid": "590386",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-presion-betty-bunny-sara-otero-2026-12-19",
+      "club": "siroco",
+      "title": "Presión: Betty Bunny, Sara Otero",
+      "date": "2026-12-19",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 12,
+      "age": "+18",
+      "description": "🔊 Una sesión de reggaetón de sótano diseñada para bailar cerca",
+      "tags": [
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/863766",
+      "source": "https://feverup.com/m/863766",
+      "mid": "863766",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-gusano-club-w-gabriel-belabbas-2026-12-26",
+      "club": "siroco",
+      "title": "Gusano Club w/ Gabriel Belabbas",
+      "date": "2026-12-26",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 14,
+      "age": "+18",
+      "description": "Una sesión de música electrónica reúne a tres artistas en Siroco",
+      "tags": [
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/863545",
+      "source": "https://feverup.com/m/863545",
+      "mid": "863545",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "kapital-nochevieja-alvama-ice-2026-12-31",
+      "club": "teatro-kapital",
+      "title": "Fin de año 2026 con Alvama Ice",
+      "date": "2026-12-31",
+      "start": "00:30",
+      "end": "07:00",
+      "priceFrom": 75,
+      "priceText": "Precio del segundo tramo",
+      "age": "+18",
+      "lineup": "Alvama Ice",
+      "description": "La última noche del año en las siete plantas de Kapital.",
+      "tags": [
+        "Nochevieja",
+        "Especial",
+        "Comercial"
+      ],
+      "ticketUrl": "https://feverup.com/m/802330",
+      "source": "https://feverup.com/m/802330",
+      "mid": "802330",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-nochevieja-2026-12-31",
+      "club": "independance-club",
+      "title": "Gran Fiesta de Nochevieja",
+      "date": "2026-12-31",
+      "start": "01:00",
+      "end": "07:00",
+      "priceFrom": 20,
+      "priceText": "Entrada + copa + cotillón + kit de fiesta",
+      "age": "+18",
+      "tags": [
+        "Nochevieja",
+        "Especial",
+        "Indie"
+      ],
+      "ticketUrl": "https://feverup.com/m/828566",
+      "source": "https://feverup.com/m/828566",
+      "mid": "828566",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "areia-nochevieja-2026-12-31",
+      "club": "areia",
+      "title": "Fiesta de fin de año en Areia",
+      "date": "2026-12-31",
+      "start": "01:00",
+      "priceFrom": 23,
+      "priceText": "Entrada general anticipada",
+      "tags": [
+        "Nochevieja",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/822766",
+      "source": "https://feverup.com/m/822766",
+      "mid": "822766",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "ella-sky-bar-nochevieja-2026-12-31",
+      "club": "ella-sky-bar",
+      "title": "Nochevieja con barra libre en la azotea",
+      "date": "2026-12-31",
+      "start": "23:30",
+      "end": "04:30",
+      "priceFrom": 85,
+      "priceText": "Barra libre, cotillón y uvas",
+      "age": "+18",
+      "description": "Fiesta de fin de año con DJ y vistas a la Gran Vía.",
+      "tags": [
+        "Nochevieja",
+        "Especial",
+        "Azotea"
+      ],
+      "ticketUrl": "https://feverup.com/m/271988",
+      "source": "https://feverup.com/m/271988",
+      "mid": "271988",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "cafe-berlin-nye-party-yahaira-gaspar-elena-le-nomad-2026-12-31",
+      "club": "cafe-berlin",
+      "title": "NYE Party · Yahaira + Gaspar & Elena + Le Nomad",
+      "date": "2026-12-31",
+      "start": "23:45",
+      "end": "08:00",
+      "priceFrom": 66,
+      "age": "+18",
+      "description": "Una sesión de dj para recibir 2027 entre house y disco 🎛️ Yahaira mezcla techno y acid con su estilo de cabina 🪩 Gaspar & Elena combinan soul y ritmos latinos con…",
+      "tags": [
+        "Especial",
+        "Nochevieja",
+        "Techno",
+        "House",
+        "Latino"
+      ],
+      "ticketUrl": "https://feverup.com/m/863679",
+      "source": "https://feverup.com/m/863679",
+      "mid": "863679",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-shark-nochevieja-2026-12-31",
+      "club": "fabrik",
+      "title": "SHARK en Nochevieja",
+      "date": "2026-12-31",
+      "start": "23:59",
+      "priceFrom": 40,
+      "age": "+18",
+      "description": "Varias salas: de sonidos urbanos y comerciales a electrónica, con invitados especiales.",
+      "tags": [
+        "Nochevieja",
+        "Especial",
+        "Comercial",
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/704922",
+      "source": "https://feverup.com/m/704922",
+      "mid": "704922",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-morocco-nochevieja-2026-12-31",
+      "club": "sala-morocco",
+      "title": "Fiesta de Nochevieja 2026 por Gran Vía",
+      "date": "2026-12-31",
+      "priceFrom": 25,
+      "priceText": "Anticipada: entrada + 2 consumiciones",
+      "tags": [
+        "Nochevieja",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/853249",
+      "source": "https://feverup.com/m/853249",
+      "mid": "853249",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-fin-de-ano-w-tumbala-2026-12-31",
+      "club": "siroco",
+      "title": "Fin de Año w/ Tumbala",
+      "date": "2026-12-31",
+      "priceFrom": 25,
+      "age": "+18",
+      "description": "Una party con electronic, electronica y reggaeton para despedir el año 🕛 La noche arranca a las 23:59 en Siroco, Madrid",
+      "tags": [
+        "Especial",
+        "Nochevieja",
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/863543",
+      "source": "https://feverup.com/m/863543",
+      "mid": "863543",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-loop-nyd-2027-01-01",
+      "club": "fabrik",
+      "title": "LOOP NYD Festival 2027",
+      "date": "2027-01-01",
+      "start": "17:00",
+      "priceFrom": 45,
+      "age": "+18",
+      "lineup": "Paco Osuna, Marco Carola y más",
+      "description": "Más de 20 horas de festival en 6 áreas para empezar el año, hasta la mañana del 2 de enero.",
+      "tags": [
+        "Techno",
+        "Año Nuevo",
+        "Especial"
+      ],
+      "ticketUrl": "https://feverup.com/m/664036",
+      "source": "https://feverup.com/m/664036",
+      "mid": "664036",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-cyberian-2027-01-02",
+      "club": "independance-club",
+      "title": "Cyberian (tardeo)",
+      "date": "2027-01-02",
+      "start": "17:00",
+      "end": "23:30",
+      "priceFrom": 11,
+      "priceText": "Gratis hasta las 20:00",
+      "age": "+18",
+      "tags": [
+        "Tardeo",
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/851910",
+      "source": "https://feverup.com/m/851910",
+      "mid": "851910",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "kapital-world-levi-2027-01-15",
+      "club": "teatro-kapital",
+      "title": "Kapital World con Levi",
+      "date": "2027-01-15",
+      "start": "23:00",
+      "end": "06:00",
+      "priceFrom": 27,
+      "priceText": "Primer tramo",
+      "age": "+18",
+      "lineup": "Levi",
+      "tags": [
+        "Comercial"
+      ],
+      "ticketUrl": "https://feverup.com/m/842511",
+      "source": "https://feverup.com/m/842511",
+      "mid": "842511",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-fatima-hajji-2027-01-16",
+      "club": "fabrik",
+      "title": "Fatima Hajji All Night Long",
+      "date": "2027-01-16",
+      "start": "22:00",
+      "priceFrom": 38,
+      "age": "+18",
+      "lineup": "Fatima Hajji b2b Héctor Oaks (vinilo)",
+      "description": "La noche anual de Fatima Hajji en Fabrik, por quinto año consecutivo.",
+      "tags": [
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/704923",
+      "source": "https://feverup.com/m/704923",
+      "mid": "704923",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-ar-gang-2027-01-23",
+      "club": "fabrik",
+      "title": "150 x AR GANG",
+      "date": "2027-01-23",
+      "start": "22:00",
+      "end": "06:00",
+      "priceFrom": 25,
+      "age": "+18",
+      "lineup": "Rooler, Sickmode, Krowdexx y más",
+      "description": "Showcase de hardstyle y raw con AR GANG.",
+      "tags": [
+        "Hardstyle"
+      ],
+      "ticketUrl": "https://feverup.com/m/664037",
+      "source": "https://feverup.com/m/664037",
+      "mid": "664037",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-ficus-2027-01-23",
+      "club": "siroco",
+      "title": "Ficus by Dani Mateos DJ",
+      "date": "2027-01-23",
+      "start": "23:59",
+      "end": "06:00",
+      "priceFrom": 13,
+      "priceText": "Entrada + consumición (promo)",
+      "age": "+18",
+      "lineup": "Dani Mateos",
+      "tags": [
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/857274",
+      "source": "https://feverup.com/m/857274",
+      "mid": "857274",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-remember-paradise-2027-01-30",
+      "club": "fabrik",
+      "title": "Remember Paradise: El Legado",
+      "date": "2027-01-30",
+      "start": "18:00",
+      "priceFrom": 30,
+      "age": "+18",
+      "description": "Más de 50 artistas de la electrónica nacional en cuatro zonas durante más de 12 horas.",
+      "tags": [
+        "Remember",
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/745901",
+      "source": "https://feverup.com/m/745901",
+      "mid": "745901",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-techno-flamenco-xxl-2027-02-06",
+      "club": "fabrik",
+      "title": "Techno Flamenco XXL",
+      "date": "2027-02-06",
+      "start": "20:00",
+      "priceFrom": 22,
+      "age": "+18",
+      "lineup": "Marsal Ventura (set de 5 horas)",
+      "description": "Techno Flamenco en su formato más grande, en la Main Room.",
+      "tags": [
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/745903",
+      "source": "https://feverup.com/m/745903",
+      "mid": "745903",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-club-la-noche-de-las-reinas-del-pop-pop-queens-party-2027-02-13",
+      "club": "independance-club",
+      "title": "La Noche de las Reinas del Pop - Pop Queens Party",
+      "date": "2027-02-13",
+      "start": "23:30",
+      "end": "06:00",
+      "priceFrom": 11,
+      "age": "+18",
+      "description": "👑 Una fiesta dedicada a las mujeres que cambiaron la música pop",
+      "tags": [
+        "Indie",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/863634",
+      "source": "https://feverup.com/m/863634",
+      "mid": "863634",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-la-resistencia-2027-03-06",
+      "club": "fabrik",
+      "title": "La Resistencia: Dimensión Oculta",
+      "date": "2027-03-06",
+      "start": "18:00",
+      "end": "06:00",
+      "priceFrom": 20,
+      "age": "+18",
+      "lineup": "Raúl Ortiz",
+      "description": "El regreso de La Resistencia con su nueva propuesta.",
+      "tags": [
+        "Remember",
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/850814",
+      "source": "https://feverup.com/m/850814",
+      "mid": "850814",
+      "firstSeen": "2026-12-01"
+    }
+  ]
+}
