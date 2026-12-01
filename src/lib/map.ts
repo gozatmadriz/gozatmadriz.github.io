@@ -3,6 +3,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MAP_TILES } from '../data/site';
 
+// Ruta base de la web ("/" en producción, "/gozatmadriz/" en la vista previa)
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 export type MapClub = {
   slug: string; name: string; zone: string; barrio?: string; lat: number; lng: number;
   rating: number | null; src: string; genres: string[]; days: string[]; complete: boolean; price: number | null;
@@ -34,7 +37,7 @@ export function popupHtml(c: MapClub, dist?: string) {
     <strong>${esc(c.name)}</strong>
     <div>${rating}</div>
     <div class="nm-pop-genres">${c.genres.map(esc).join(' · ')}</div>
-    <a href="/discoteca/${c.slug}/">Ver ficha →</a>
+    <a href="${BASE}discoteca/${c.slug}/">Ver ficha →</a>
   </div>`;
 }
 
