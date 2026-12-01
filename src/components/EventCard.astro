@@ -1,0 +1,66 @@
+---
+import type { PartyEvent } from '../data/events';
+import { isSpecial } from '../data/events';
+import { CLUBS } from '../data/clubs';
+import { weekdayShort, dayNum, monthShort } from '../lib/dates';
+interface Props { event: PartyEvent; showClub?: boolean }
+const { event: e, showClub = true } = Astro.props;
+const club = CLUBS.find((c) => c.slug === e.club)!;
+const special = isSpecial(e);
+const buyUrl = e.ticketUrl ?? e.infoUrl;
+---
+<article
+  class:list={['ev', { special }]}
+  data-date={e.date}
+  data-id={e.id}
+  data-club={e.club}
+  data-zone={club.zone}
+  data-genres={[...club.genres, ...e.tags].join(',')}
+  data-special={special ? '1' : '0'}
+>
+  <a class="when" href={`/fiesta/${e.id}/`} aria-label={`${e.title}, ${e.date}`}>
+    <span class="wd">{weekdayShort(e.date)}</span>
+    <span class="dn">{dayNum(e.date)}</span>
+    <span class="mo">{monthShort(e.date)}</span>
+  </a>
+  <div class="body">
+    <div class="meta">
+      {special && <span class="sp">★ Especial</span>}
+      {showClub && <a class="club" href={`/discoteca/${club.slug}/`}>{club.name}</a>}
+      <span class="where">{club.barrio ?? club.zone}{e.start && ` · ${e.start}${e.end ? `–${e.end}` : ''}`}</span>
+    </div>
+    <h3><a href={`/fiesta/${e.id}/`}>{e.title}</a></h3>
+    {e.lineup && <p class="lineup">{e.lineup}</p>}
+    <div class="row">
+      <div class="chips">{e.tags.filter((t) => t !== 'Especial').map((t) => <span class="chip">{t}</span>)}</div>
+      <div class="actions">
+        {e.priceFrom && <span class="price">desde {e.priceFrom} €</span>}
+        <button type="button" class="fav" data-fav={e.club} aria-pressed="false" title="Guardar en favoritas">★</button>
+        {buyUrl && <a class="buy" href={buyUrl} target="_blank" rel="nofollow noopener">{e.ticketUrl ? 'Entradas' : 'Info'}</a>}
+      </div>
+    </div>
+  </div>
+</article>
+<style>
+  .ev { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; transition: border-color .15s; }
+  .ev:hover { border-color: var(--accent-2); }
+  .ev.special { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface) 60%); }
+  .when { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--surface-2); border-radius: 10px; text-decoration: none; padding: 8px 0; align-self: start; }
+  .wd, .mo { font-size: .72rem; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+  .dn { font-size: 1.6rem; font-weight: 800; line-height: 1.05; color: var(--text); }
+  .special .dn { color: var(--accent); }
+  .body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .82rem; align-items: baseline; }
+  .sp { color: var(--accent); font-weight: 700; }
+  .club { color: var(--text); font-weight: 600; text-decoration: none; }
+  .club:hover { color: var(--accent); }
+  .where { color: var(--muted); }
+  h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; }
+  h3 a { text-decoration: none; }
+  .lineup { margin: 0; color: var(--muted); font-size: .88rem; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+  .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .price { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+  .buy { background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: .88rem; padding: 7px 14px; border-radius: 8px; white-space: nowrap; }
+  .buy:hover { filter: brightness(1.1); }
+</style>

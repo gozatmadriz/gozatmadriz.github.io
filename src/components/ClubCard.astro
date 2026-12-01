@@ -2,6 +2,9 @@
 import type { Club } from '../data/clubs';
 import { mainRating, fmt, fmtInt } from '../data/clubs';
 import { DAYS } from '../data/site';
+import { eventsOf } from '../data/events';
+import { upcoming } from '../lib/upcoming';
+import { weekdayShort, dayNum, monthShort } from '../lib/dates';
 interface Props { club: Club; maybe?: boolean }
 const { club, maybe } = Astro.props;
 const daysText = club.days.length === 7
@@ -10,6 +13,7 @@ const daysText = club.days.length === 7
     ? DAYS.filter((d) => club.days.includes(d.key)).map((d) => d.label.slice(0, 3)).join(' · ') + (club.daysComplete ? '' : ' +?')
     : 'Sin confirmar';
 const r = club.google ?? club.tripadvisor;
+const next = upcoming(eventsOf(club.slug))[0];
 const src = club.google ? 'Google' : 'TripAdvisor';
 ---
 <article
@@ -29,10 +33,19 @@ const src = club.google ? 'Google' : 'TripAdvisor';
 >
   <div class="top">
     <span class="zone">{club.barrio ?? club.zone}</span>
+    <span class="top-right">
     {r ? (
       <span class="rating" title={`Nota de ${src}`}>★ {fmt(r.rating)} {r.reviews && <small>({fmtInt(r.reviews)})</small>} <small class="src">{src === 'Google' ? 'G' : 'TA'}</small></span>
     ) : <span class="rating muted">Sin valoraciones</span>}
+    <button type="button" class="fav" data-fav={club.slug} aria-pressed="false" title="Guardar en favoritas">★</button>
+    </span>
   </div>
+  {next && (
+    <a class="next" href={`/fiesta/${next.id}/`}>
+      <span class="next-d">{weekdayShort(next.date)} {dayNum(next.date)} {monthShort(next.date)}</span>
+      <span class="next-t">{next.title}</span>
+    </a>
+  )}
   <h3><a href={`/discoteca/${club.slug}/`}>{club.name}</a></h3>
   {(club.status !== 'abierta' || maybe) && (
     <div class="badges">
@@ -57,7 +70,12 @@ const src = club.google ? 'Google' : 'TripAdvisor';
 <style>
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s, transform .15s; }
   .card:hover { border-color: var(--accent-2); transform: translateY(-2px); }
-  .top { display: flex; justify-content: space-between; gap: 8px; font-size: .82rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .82rem; }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .top .fav { width: 32px; height: 32px; font-size: .95rem; }
+  .next { display: flex; gap: 8px; align-items: baseline; text-decoration: none; background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 8px; padding: 6px 10px; font-size: .85rem; min-width: 0; }
+  .next-d { color: var(--accent); font-weight: 700; white-space: nowrap; text-transform: capitalize; }
+  .next-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .zone { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
   .rating { color: var(--star); font-weight: 700; white-space: nowrap; }
   .rating small, .muted { color: var(--muted); font-weight: 400; }

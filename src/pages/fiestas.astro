@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import EventCard from '../components/EventCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { CLUBS, ZONES } from '../data/clubs';
+import { EVENTS_CHECKED } from '../data/events';
+import { upcoming, eventUrl } from '../lib/upcoming';
+import { longDate } from '../lib/dates';
+const list = upcoming();
+const dates = [...new Set(list.map((e) => e.date))];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Próximas fiestas en Madrid',
+  itemListElement: list.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: eventUrl(e, Astro.site), name: e.title })),
+};
+---
+<Base title="Próximas fiestas en Madrid" description="Fiestas concretas en las discotecas de Madrid: Nochevieja, especiales, aniversarios y sesiones con DJ. Con fecha, precio y enlace para comprar la entrada." jsonLd={jsonLd}>
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › Fiestas</nav>
+  <h1>Próximas fiestas en Madrid</h1>
+  <p class="lead">Las fiestas con fecha de las discotecas de Madrid, con enlace para comprar la entrada. Guarda tus salas favoritas con ★ y te avisamos de sus próximas fiestas.</p>
+
+  <form class="filters" id="ef" onsubmit="return false">
+    <div class="seg" role="radiogroup" aria-label="Cuándo">
+      <label><input type="radio" name="when" value="all" checked /><span>Todas</span></label>
+      <label><input type="radio" name="when" value="today" /><span>Hoy</span></label>
+      <label><input type="radio" name="when" value="weekend" /><span>Este finde</span></label>
+      <label><input type="radio" name="when" value="7" /><span>7 días</span></label>
+      <label><input type="radio" name="when" value="30" /><span>30 días</span></label>
+    </div>
+    <div class="selects">
+      <select name="zone" aria-label="Zona">
+        <option value="">Todas las zonas</option>
+        {ZONES.map((z) => <option value={z}>{z}</option>)}
+      </select>
+      <select name="club" aria-label="Discoteca">
+        <option value="">Todas las salas</option>
+        {CLUBS.filter((c) => list.some((e) => e.club === c.slug)).map((c) => <option value={c.slug}>{c.name}</option>)}
+      </select>
+      <label class="check"><input type="checkbox" name="special" value="1" /> Solo especiales</label>
+      <label class="check"><input type="checkbox" name="favs" value="1" /> Solo mis favoritas</label>
+    </div>
+  </form>
+  <p class="count" id="ec" aria-live="polite"></p>
+
+  <div id="days">
+    {dates.map((d) => (
+      <section class="day" data-day={d}>
+        <h2 class="day-h">{longDate(d)}</h2>
+        <div class="evs">{list.filter((e) => e.date === d).map((e) => <EventCard event={e} />)}</div>
+      </section>
+    ))}
+  </div>
+  <p class="empty" id="ee" hidden>No hay fiestas con esos filtros. Prueba con otras fechas o quita filtros.</p>
+
+  <AdSlot slot="inFeed" />
+
+  <div class="cta">
+    <div>
+      <h2>¿Que no se te escape ninguna?</h2>
+      <p>Pulsa ★ en tus discotecas favoritas: verás un aviso con sus fiestas nuevas y podrás añadirlas a tu calendario del móvil.</p>
+    </div>
+    <a class="btn" href="/favoritos/">Ver mis favoritas</a>
+  </div>
+  <p class="note">Fiestas revisadas a {EVENTS_CHECKED}. Precios y horarios pueden cambiar: confírmalos en la web de venta. ¿Organizas una fiesta en Madrid? <a href="/aviso-legal/">Escríbenos</a> para publicarla.</p>
+
+  <script>
+    import { getFavs, madridNightDate } from '../lib/favs';
+    const form = document.getElementById('ef') as HTMLFormElement;
+    const days = [...document.querySelectorAll<HTMLElement>('.day')];
+    const count = document.getElementById('ec')!;
+    const empty = document.getElementById('ee')!;
+    const addDays = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+    const params = new URLSearchParams(location.search);
+    for (const el of form.elements as any) {
+      if (!el.name || !params.has(el.name)) continue;
+      if (el.type === 'radio') el.checked = el.value === params.get(el.name);
+      else if (el.type === 'checkbox') el.checked = true;
+      else el.value = params.get(el.name);
+    }
+    function range(when: string, today: string): [string, string] {
+      if (when === 'today') return [today, today];
+      if (when === 'weekend') {
+        const dow = new Date(`${today}T12:00:00Z`).getUTCDay(); // 0 dom … 6 sáb
+        const toFri = (5 - dow + 7) % 7;
+        const start = dow === 0 || dow === 6 ? today : addDays(today, toFri);
+        const end = dow === 0 ? today : addDays(today, (7 - dow) % 7);
+        return [start, end];
+      }
+      if (when === '7' || when === '30') return [today, addDays(today, +when - 1)];
+      return [today, '9999-12-31'];
+    }
+    function apply() {
+      const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const today = madridNightDate();
+      const [from, to] = range(f.when || 'all', today);
+      const favs = getFavs();
+      let n = 0;
+      for (const day of days) {
+        let shown = 0;
+        for (const ev of day.querySelectorAll<HTMLElement>('.ev')) {
+          const d = ev.dataset;
+          const ok = d.date! >= from && d.date! <= to
+            && (!f.zone || d.zone === f.zone) && (!f.club || d.club === f.club)
+            && (!f.special || d.special === '1') && (!f.favs || favs.includes(d.club!));
+          ev.hidden = !ok; if (ok) shown++;
+        }
+        day.hidden = shown === 0; n += shown;
+      }
+      count.textContent = `${n} ${n === 1 ? 'fiesta' : 'fiestas'}`;
+      empty.hidden = n > 0;
+      const qs = new URLSearchParams(Object.entries(f).filter(([k, v]) => v && !(k === 'when' && v === 'all')));
+      history.replaceState(null, '', qs.toString() ? `?${qs}` : location.pathname);
+    }
+    form.addEventListener('change', apply);
+    document.addEventListener('nm:favs', apply);
+    apply();
+  </script>
+</Base>
+<style>
+  .filters { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; cursor: pointer; color: var(--muted); }
+  .seg input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent-2); }
+  .selects { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .selects select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px; font-size: .92rem; max-width: 100%; }
+  .check { font-size: .88rem; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .check input { accent-color: var(--accent); }
+  .count { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+  .day-h::first-letter { text-transform: uppercase; }
+  .day-h { font-size: 1rem; color: var(--muted); margin: 26px 0 10px; font-weight: 600; }
+  .evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; }
+  .empty { color: var(--muted); text-align: center; padding: 30px; }
+  :global(.ev[hidden]) { display: none; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 18%, var(--surface)), color-mix(in srgb, var(--accent-2) 18%, var(--surface))); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 28px 0 16px; }
+  .cta h2 { margin: 0 0 4px; }
+  .cta p { margin: 0; color: var(--muted); max-width: 60ch; }
+</style>

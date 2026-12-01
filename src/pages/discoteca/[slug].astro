@@ -3,6 +3,9 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import ClubCard from '../../components/ClubCard.astro';
 import MiniMap from '../../components/MiniMap.astro';
+import EventCard from '../../components/EventCard.astro';
+import { eventsOf } from '../../data/events';
+import { upcoming } from '../../lib/upcoming';
 import { CLUBS, slugify, fmt, fmtInt, RATINGS_DATE, mainRating } from '../../data/clubs';
 import { DAYS } from '../../data/site';
 export function getStaticPaths() {
@@ -26,6 +29,7 @@ const jsonLd: Record<string, unknown> = {
   ...(club.lat !== null && { geo: { '@type': 'GeoCoordinates', latitude: club.lat, longitude: club.lng } }),
   ...(club.daysComplete && club.days.length && { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: club.days.map((d) => dayCodes[d]) } }),
 };
+const nextEvents = upcoming(eventsOf(club.slug));
 const statusText = { dudosa: 'Estado dudoso', 'sin-verificar': 'Datos sin verificar' } as const;
 ---
 <Base title={`${club.name}: opiniones, precios y horario`} description={`${club.name} (${club.barrio ?? club.zone}, Madrid). ${club.music}.${club.google ? ` Nota en Google: ${fmt(club.google.rating)}.` : ''}`} jsonLd={jsonLd}>
@@ -60,9 +64,22 @@ const statusText = { dudosa: 'Estado dudoso', 'sin-verificar': 'Datos sin verifi
   </div>
 
   <div class="actions">
-    {club.ticketUrl && <a class="btn" href={club.ticketUrl} rel="sponsored nofollow noopener" target="_blank">Comprar entradas</a>}
+    <button type="button" class="fav wide" data-fav={club.slug} aria-pressed="false">★ <span class="fav-label">Guardar</span></button>
+    {club.ticketUrl && <a class="btn" href={club.ticketUrl} rel="nofollow noopener" target="_blank">Entradas</a>}
     <a class="btn ghost" href={mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
   </div>
+
+  <section class="parties">
+    <div class="parties-head">
+      <h2>Próximas fiestas</h2>
+      <a class="sub" href={`/calendario/${club.slug}.ics`} data-webcal>🔔 Avisarme de sus fiestas</a>
+    </div>
+    {nextEvents.length ? (
+      <div class="evs">{nextEvents.map((e) => <EventCard event={e} showClub={false} />)}</div>
+    ) : (
+      <p class="none">No hay fiestas especiales anunciadas ahora mismo. Guárdala con ★ o pulsa "Avisarme" y te enterarás cuando publiquen una.</p>
+    )}
+  </section>
 
   <div class="info">
     <div><span>Entrada</span><strong>{club.priceFrom === null ? 'n/d' : club.priceFrom === 0 ? 'Gratis' : `Desde ${club.priceFrom} €`}</strong>{club.priceText && <small>{club.priceText}</small>}</div>
@@ -105,7 +122,19 @@ const statusText = { dudosa: 'Estado dudoso', 'sin-verificar': 'Datos sin verifi
   )}
   <p class="note" style="margin-top:28px">Valoraciones públicas a {RATINGS_DATE}, pueden haber cambiado. Información orientativa. ¿Gestionas este local? <a href="/aviso-legal/">Solicita corregir tu ficha</a>.</p>
 </Base>
+<script>
+  // El enlace de aviso abre la suscripción del calendario (webcal://) con la URL absoluta
+  document.querySelectorAll<HTMLAnchorElement>('a[data-webcal]').forEach((a) => {
+    a.href = new URL(a.getAttribute('href')!, location.href).href.replace(/^https?:/, 'webcal:');
+  });
+</script>
 <style>
+  .parties { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 8px 0 20px; }
+  .parties-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .parties-head h2 { margin: 0; }
+  .sub { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .92rem; }
+  .none { color: var(--muted); margin: 0; }
+  .evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; }
   .meta { color: var(--muted); margin: 0 0 12px; }
   .meta a { color: var(--accent); text-decoration: none; }
   .alert { background: rgba(255, 194, 75, .1); border: 1px solid rgba(255, 194, 75, .35); color: var(--star); border-radius: 10px; padding: 10px 14px; font-size: .92rem; }

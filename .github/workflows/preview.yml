@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Reconstruir cada día a las 06:17 (hora UTC) para quitar las fiestas pasadas
+  schedule:
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read

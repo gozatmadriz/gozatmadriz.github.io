@@ -4,6 +4,9 @@ import ClubCard from '../components/ClubCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { CLUBS, ZONES, GENRES, slugify, mainRating, RATINGS_DATE } from '../data/clubs';
 import { DAYS, SITE } from '../data/site';
+import EventCard from '../components/EventCard.astro';
+import { upcoming } from '../lib/upcoming';
+const nextParties = upcoming().slice(0, 4);
 const sorted = [...CLUBS].sort((a, b) => mainRating(b) - mainRating(a));
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.toString() };
 ---
@@ -56,6 +59,16 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     <a class="map-link" href="/mapa/">🗺 Ver en el mapa</a>
   </div>
   <p class="geo-msg" id="geo-msg" hidden></p>
+
+  {nextParties.length > 0 && (
+    <section class="strip">
+      <div class="strip-h">
+        <h2>Próximas fiestas</h2>
+        <a href="/fiestas/">Ver todas →</a>
+      </div>
+      <div class="strip-evs">{nextParties.map((e) => <EventCard event={e} />)}</div>
+    </section>
+  )}
 
   <AdSlot slot="top" />
 
@@ -166,6 +179,11 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
 
 <style>
   .hl { color: var(--accent); }
+  .strip { margin-top: 22px; }
+  .strip-h { display: flex; justify-content: space-between; align-items: baseline; }
+  .strip-h h2 { margin: 0 0 12px; }
+  .strip-h a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .strip-evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; }
   .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: 14px; }
   .filters .search { grid-column: 1 / -1; }
   .filters label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: 4px; text-transform: uppercase; letter-spacing: .04em; }

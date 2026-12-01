@@ -73,7 +73,7 @@ export const CLUBS: Club[] = [
     genres: ['Techno', 'House', 'Electrónica'], music: 'Techno, electro, house y funk; club de electrónica desde 1999',
     days: ['jueves', 'sabado'], daysComplete: true, hours: 'También vísperas de festivo',
     priceFrom: 25, priceText: '25–38 € con copa; más con cabezas de cartel',
-    google: { rating: 3.8, reviews: 906 }, tripadvisor: { rating: 3.5, reviews: 23 }, status: 'abierta',
+    google: { rating: 3.8, reviews: 906 }, tripadvisor: { rating: 3.5, reviews: 23 }, ticketUrl: 'https://xceed.me/es/madrid/venue/mondo-disko', status: 'abierta',
     tip: 'Algunas fichas antiguas aún muestran su vieja dirección de Barceló 11.',
   },
   {
@@ -89,7 +89,7 @@ export const CLUBS: Club[] = [
     genres: ['Comercial', 'Hip-hop / R&B', 'Latino', 'Electrónica'], tags: ['Karaoke', 'Azotea'],
     music: 'Siete plantas: comercial y EDM, R&B y hip-hop, latino, karaoke y azotea',
     days: [], daysComplete: false, priceFrom: 17, priceText: 'Entradas desde 17–25 €; copas hasta 16 €',
-    google: { rating: 3.7, reviews: 9970 }, tripadvisor: { rating: 3.2, reviews: 814 }, status: 'abierta',
+    google: { rating: 3.7, reviews: 9970 }, tripadvisor: { rating: 3.2, reviews: 814 }, ticketUrl: 'https://feverup.com/m/121772', status: 'abierta',
     warning: 'Muchas reseñas recientes se quejan del trato en la puerta.',
   },
   {
@@ -379,7 +379,7 @@ export const CLUBS: Club[] = [
     address: 'Av. de la Industria 82, Humanes de Madrid', lat: 40.25310, lng: -3.82920,
     genres: ['Techno', 'Electrónica'], tags: ['Macroclub', 'Terraza'], music: 'Techno, trance y electrónica de gran formato; varias salas y terraza',
     days: [], daysComplete: false, priceFrom: 20, priceText: 'Unos 20–30 €',
-    google: { rating: 4.4, reviews: 12363 }, status: 'abierta',
+    google: { rating: 4.4, reviews: 12363 }, ticketUrl: 'https://feverup.com/madrid/fabrik', status: 'abierta',
     tip: 'A unos 25 km del centro: necesitas coche o taxi. En TripAdvisor las opiniones están muy divididas.',
   },
 ];

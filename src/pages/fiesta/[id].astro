@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCard from '../../components/EventCard.astro';
+import ClubCard from '../../components/ClubCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { EVENTS, eventsOf, isSpecial, type PartyEvent } from '../../data/events';
+import { CLUBS, slugify } from '../../data/clubs';
+import { longDate, weekdayShort, dayNum, monthShort } from '../../lib/dates';
+import { upcoming } from '../../lib/upcoming';
+export function getStaticPaths() {
+  return EVENTS.map((e) => ({ params: { id: e.id }, props: { event: e } }));
+}
+const { event: e } = Astro.props as { event: PartyEvent };
+const club = CLUBS.find((c) => c.slug === e.club)!;
+const more = upcoming(eventsOf(club.slug)).filter((x) => x.id !== e.id).slice(0, 4);
+const buyUrl = e.ticketUrl ?? e.infoUrl;
+const month = +e.date.slice(5, 7);
+const startIso = e.start ? `${e.date}T${e.start}:00${month >= 4 && month <= 10 ? '+02:00' : '+01:00'}` : e.date;
+// Datos estructurados de evento (Google los muestra en búsquedas de fiestas)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${e.title} en ${club.name}`,
+  startDate: startIso,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  description: e.description ?? `${e.title} en ${club.name} (${club.zone}, Madrid).${e.lineup ? ` Line-up: ${e.lineup}.` : ''}`,
+  location: { '@type': 'Place', name: club.name, address: { '@type': 'PostalAddress', streetAddress: club.address, addressLocality: club.zone === 'Afueras' ? club.barrio : 'Madrid', addressCountry: 'ES' } },
+  ...(e.lineup && { performer: e.lineup.split(/,|\+| b2b /).map((n) => n.trim()).filter((n) => n && !/anunciar/i.test(n)).map((name) => ({ '@type': 'PerformingGroup', name })) }),
+  ...(e.ticketUrl && { offers: { '@type': 'Offer', url: e.ticketUrl, ...(e.priceFrom && { price: e.priceFrom, priceCurrency: 'EUR' }), availability: 'https://schema.org/InStock' } }),
+};
+---
+<Base title={`${e.title} · ${club.name} (${dayNum(e.date)} ${monthShort(e.date)})`} description={`${e.title} en ${club.name}, ${longDate(e.date)}.${e.priceFrom ? ` Entradas desde ${e.priceFrom} €.` : ''}${e.lineup ? ` Line-up: ${e.lineup}.` : ''}`} jsonLd={jsonLd}>
+  <nav class="breadcrumbs"><a href="/">Inicio</a> › <a href="/fiestas/">Fiestas</a> › {e.title}</nav>
+
+  <div class="hero" class:list={[{ special: isSpecial(e) }]}>
+    <div class="date">
+      <span class="wd">{weekdayShort(e.date)}</span>
+      <span class="dn">{dayNum(e.date)}</span>
+      <span class="mo">{monthShort(e.date)}</span>
+    </div>
+    <div class="head">
+      {isSpecial(e) && <span class="sp">★ Fiesta especial</span>}
+      <h1>{e.title}</h1>
+      <p class="where"><a href={`/discoteca/${club.slug}/`}>{club.name}</a> · {club.barrio ?? club.zone} · {club.address}</p>
+      <p class="when">{longDate(e.date)}{e.start && ` · ${e.start}${e.end ? ` a ${e.end}` : ''}`}</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    {buyUrl && <a class="btn" href={buyUrl} target="_blank" rel="nofollow noopener">{e.ticketUrl ? 'Comprar entradas' : 'Ver información y entradas'}</a>}
+    <a class="btn ghost" href={`/fiesta/${e.id}.ics`} download>📅 Añadir a mi calendario</a>
+    <button type="button" class="fav wide" data-fav={club.slug} aria-pressed="false">★ <span class="fav-label">Guardar</span> {club.name}</button>
+  </div>
+
+  {e.note && <p class="alert">⚠ {e.note}</p>}
+
+  <div class="info">
+    <div><span>Precio</span><strong>{e.priceFrom ? `Desde ${e.priceFrom} €` : 'Consultar'}</strong>{e.priceText && <small>{e.priceText}</small>}</div>
+    {e.lineup && <div><span>Line-up</span><strong>{e.lineup}</strong></div>}
+    <div><span>Edad</span><strong>{e.age ?? club.age ?? 'Consultar (normalmente +18)'}</strong></div>
+  </div>
+  {e.description && <p class="lead" style="margin-top:18px">{e.description}</p>}
+  <div class="chips">{e.tags.map((t) => <span class="chip">{t}</span>)}</div>
+
+  <AdSlot slot="top" />
+
+  {more.length > 0 && (
+    <>
+      <h2>Más fiestas en {club.name}</h2>
+      <div class="evs">{more.map((x) => <EventCard event={x} showClub={false} />)}</div>
+    </>
+  )}
+  <h2>La sala</h2>
+  <div class="grid"><ClubCard club={club} /></div>
+
+  <p class="note" style="margin-top:24px">Fuente: <a href={e.source} rel="nofollow noopener" target="_blank">{new URL(e.source).hostname.replace('www.', '')}</a>. Datos orientativos; confirma fecha, precio y edad en la web de venta antes de comprar. <a href={`/zona/${slugify(club.zone)}/`}>Más discotecas en {club.zone}</a>.</p>
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 18px; }
+  .date { display: flex; flex-direction: column; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 0; }
+  .special .date { border-color: var(--accent); }
+  .wd, .mo { font-size: .78rem; text-transform: uppercase; color: var(--muted); letter-spacing: .06em; }
+  .dn { font-size: 2.3rem; font-weight: 800; line-height: 1; color: var(--accent); }
+  .sp { color: var(--accent); font-weight: 700; font-size: .85rem; }
+  .head h1 { margin: 4px 0 6px; }
+  .where, .when { margin: 0; color: var(--muted); }
+  .where a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .where a:hover { color: var(--accent); }
+  .when { margin-top: 2px; }
+  .when::first-letter { text-transform: uppercase; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0; align-items: center; }
+  .alert { background: rgba(255, 194, 75, .1); border: 1px solid rgba(255, 194, 75, .35); color: var(--star); border-radius: 10px; padding: 10px 14px; font-size: .92rem; }
+  .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .info div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .info span { font-size: .75rem; text-transform: uppercase; color: var(--muted); letter-spacing: .04em; }
+  .info small { color: var(--muted); font-size: .8rem; }
+  .chips { margin-top: 12px; }
+  .evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; }
+  @media (max-width: 520px) { .hero { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; } .dn { font-size: 1.8rem; } }
+</style>
