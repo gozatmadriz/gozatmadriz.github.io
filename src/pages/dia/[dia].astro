@@ -29,4 +29,21 @@ const maybe = CLUBS.filter((c) => c.status !== 'dudosa' && maybeOn(c, day.key));
   crumb={day.label}
   relatedTitle="Otros días"
   related={DAYS.filter((d) => d.key !== day.key).map((d) => ({ href: `/dia/${d.key}/`, label: `Discotecas el ${d.label.toLowerCase()}` }))}
-/>
+>
+  <nav class="days-row" aria-label="Elegir día">
+    {DAYS.map((d) => (
+      <a class:list={['day-link', { on: d.key === day.key }]} href={`/dia/${d.key}/`} aria-current={d.key === day.key ? 'page' : undefined}>
+        <b class="d-long">{d.label}</b><b class="d-short">{d.label.slice(0, 3)}</b>
+      </a>
+    ))}
+  </nav>
+</ListingPage>
+<style>
+  .days-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 4px 0 8px; }
+  .day-link { display: flex; align-items: center; justify-content: center; min-height: 42px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+  .day-link b { font-weight: 600; }
+  .day-link .d-short { display: none; }
+  .day-link:hover { color: var(--text); border-color: var(--accent-2); }
+  .day-link.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (max-width: 900px) { .day-link .d-long { display: none; } .day-link .d-short { display: inline; } }
+</style>

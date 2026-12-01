@@ -18,12 +18,15 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     <label class="search">Buscar
       <input type="search" name="q" placeholder="Nombre, barrio o calle…" autocomplete="off" />
     </label>
-    <label>Día
-      <select name="day">
-        <option value="">Cualquier día</option>
-        {DAYS.map((d) => <option value={d.key}>{d.label}</option>)}
-      </select>
-    </label>
+    <div class="days-row" role="radiogroup" aria-label="Día">
+      {DAYS.map((d) => (
+        <label class="day-pill" data-day={d.key}>
+          <input type="radio" name="day" value={d.key} />
+          <span><b class="d-long">{d.label}</b><b class="d-short">{d.label.slice(0, 3)}</b><em class="today-tag" hidden>Hoy</em></span>
+        </label>
+      ))}
+      <label class="day-pill any"><input type="radio" name="day" value="" /><span><b class="d-long">Toda la semana</b><b class="d-short">Todos</b></span></label>
+    </div>
     <label>Zona
       <select name="zone">
         <option value="">Todas</option>
@@ -122,8 +125,14 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     let me: { lat: number; lng: number } | null = null;
 
     const params = new URLSearchParams(location.search);
-    for (const el of form.elements as any) if (el.name && params.has(el.name)) el.value = params.get(el.name);
-    if (!params.has('day')) (form.elements.namedItem('day') as HTMLSelectElement).value = madridNightKey();
+    for (const el of form.elements as any) {
+      if (!el.name || !params.has(el.name)) continue;
+      if (el.type === 'radio') el.checked = el.value === params.get(el.name);
+      else el.value = params.get(el.name);
+    }
+    if (!params.has('day')) (form.elements.namedItem('day') as RadioNodeList).value = madridNightKey();
+    // Marca la píldora de "Hoy"
+    form.querySelector<HTMLElement>(`.day-pill[data-day="${madridNightKey()}"] .today-tag`)?.removeAttribute('hidden');
 
     const distOf = (c: HTMLElement) => (me && c.dataset.lat ? km(me, { lat: +c.dataset.lat, lng: +c.dataset.lng! }) : Infinity);
 
@@ -196,6 +205,18 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   .strip-evs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr)); gap: 12px; }
   .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: 14px; }
   .filters .search { grid-column: 1 / -1; }
+  .days-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .day-pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .day-pill span { position: relative; display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 6px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: .9rem; cursor: pointer; text-transform: none; letter-spacing: 0; white-space: nowrap; transition: border-color .12s, color .12s; }
+  .day-pill b { font-weight: 600; }
+  .day-pill .d-short { display: none; }
+  .day-pill span:hover { color: var(--text); border-color: var(--accent-2); }
+  .day-pill input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .day-pill input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .today-tag { position: absolute; top: -8px; right: 6px; font-style: normal; font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--star); color: #1a1205; border-radius: 6px; padding: 1px 5px; }
+  .today-tag[hidden] { display: none; }
+  @media (max-width: 900px) { .day-pill .d-long { display: none; } .day-pill .d-short { display: inline; } }
+  @media (max-width: 600px) { .days-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .filters label { display: flex; flex-direction: column; font-size: .78rem; color: var(--muted); gap: 4px; text-transform: uppercase; letter-spacing: .04em; }
   .filters select, .filters input { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px; font-size: .95rem; font-family: inherit; }
   .filters input:focus, .filters select:focus { outline: 2px solid var(--accent-2); outline-offset: 0; }

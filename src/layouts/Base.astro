@@ -38,9 +38,6 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
     header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
     .logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -.02em; }
     .logo span { color: var(--accent); }
-    nav.days { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-    nav.days a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 999px; font-size: .9rem; white-space: nowrap; }
-    nav.days a:hover { color: var(--text); background: var(--surface-2); }
     h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.02em; margin: 28px 0 8px; }
     h2 { font-size: 1.3rem; margin: 32px 0 12px; }
     .lead { color: var(--muted); margin: 0 0 20px; max-width: 65ch; }
@@ -58,8 +55,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
     footer.site a:hover { color: var(--text); }
     footer.site h3 { color: var(--text); font-size: .95rem; margin: 0 0 8px; }
     header.site .logo { flex-shrink: 0; }
-    header.site nav.days { margin-left: auto; }
-    .nav-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .nav-link { text-decoration: none; font-weight: 600; font-size: .9rem; padding: 7px 10px; border-radius: 999px; color: var(--text); white-space: nowrap; position: relative; }
     .nav-link:hover { background: var(--surface-2); }
     .nav-favs { color: var(--star); }
@@ -91,7 +87,6 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
     .leaflet-bar a:hover { background: var(--surface-2); color: var(--text); }
     .leaflet-control-attribution { background: rgba(13,11,20,.75) !important; color: var(--muted); }
     .leaflet-control-attribution a { color: var(--muted); }
-    @media (max-width: 1060px) { header.site nav.days { display: none; } .nav-right { margin-left: auto; } }
     @media (max-width: 460px) { .nav-favs-label { display: none; } .nav-link { padding: 7px 8px; } .logo { font-size: 1.1rem; } }
   </style>
 </head>
@@ -99,9 +94,6 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
   <header class="site">
     <div class="wrap">
       <a class="logo" href="/" aria-label="GozaTmadriz">Goza<span>T</span>madriz</a>
-      <nav class="days" aria-label="Días">
-        {DAYS.map((d) => <a href={`/dia/${d.key}/`}>{d.label}</a>)}
-      </nav>
       <div class="nav-right">
         <a class="nav-link" href="/fiestas/">Fiestas</a>
         <a class="nav-link nav-favs" href="/favoritos/" title="Tus discotecas favoritas">★<span class="nav-favs-label"> Favoritas</span><span class="badge" id="fav-badge" hidden></span></a>
