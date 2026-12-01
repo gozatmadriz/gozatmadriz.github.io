@@ -1,4 +1,4 @@
-# Publica la web en GitHub Pages: https://heector2.github.io/gozatmadriz/
+# Publica la web en GitHub Pages: https://gozatmadriz.github.io/
 #
 # - En cada push a main: compila y publica.
 # - Dos veces al día (automático): el robot busca fiestas nuevas en Fever,
@@ -54,10 +54,22 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
+      # La dirección se calcula sola según dónde esté el repositorio:
+      #   usuario/gozatmadriz                 → https://usuario.github.io/gozatmadriz/
+      #   gozatmadriz/gozatmadriz.github.io   → https://gozatmadriz.github.io/
+      - name: Calcular la dirección de la web
+        run: |
+          OWNER="$(echo "${GITHUB_REPOSITORY%%/*}" | tr '[:upper:]' '[:lower:]')"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          if [[ "$(echo "$REPO" | tr '[:upper:]' '[:lower:]')" == "$OWNER.github.io" ]]; then
+            echo "SITE_URL=https://$OWNER.github.io" >> "$GITHUB_ENV"
+            echo "BASE_PATH=/" >> "$GITHUB_ENV"
+          else
+            echo "SITE_URL=https://$OWNER.github.io" >> "$GITHUB_ENV"
+            echo "BASE_PATH=/$REPO" >> "$GITHUB_ENV"
+          fi
       - run: npm run build
         env:
-          SITE_URL: https://heector2.github.io
-          BASE_PATH: /gozatmadriz
           PUBLIC_PREVIEW: "1"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

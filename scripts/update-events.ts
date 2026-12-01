@@ -18,7 +18,7 @@ import { SPECIAL_TAGS, type PartyEvent } from '../src/data/events';
 
 const run = promisify(execFile);
 const DRY = process.argv.includes('--dry-run');
-const UA = 'GozaTmadrizBot/1.0 (+https://heector2.github.io/gozatmadriz/)';
+const UA = 'GozaTmadrizBot/1.0 (+https://gozatmadriz.github.io/)';
 const AUTO_FILE = new URL('../src/data/events-auto.json', import.meta.url);
 const MAX_PAGES = 220; // tope de fichas por ejecución (≈4 min a 1 por segundo)
 
