@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T13:11:07.674Z",
+  "updatedAt": "2026-12-01T13:23:22.029Z",
   "source": "fever",
   "events": [
     {
@@ -482,6 +482,25 @@
       "ticketUrl": "https://feverup.com/m/863545",
       "source": "https://feverup.com/m/863545",
       "mid": "863545",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "siroco-carambola-club-2026-12-26",
+      "club": "siroco",
+      "title": "Carambola Club",
+      "date": "2026-12-26",
+      "start": "23:59",
+      "end": "05:30",
+      "priceFrom": 16,
+      "age": "+18",
+      "description": "Una noche de sesiones dj en la sala Siroco de Madrid",
+      "tags": [
+        "Techno",
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/863432",
+      "source": "https://feverup.com/m/863432",
+      "mid": "863432",
       "firstSeen": "2026-12-01"
     },
     {
