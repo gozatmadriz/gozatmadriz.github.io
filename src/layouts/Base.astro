@@ -98,7 +98,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.tagline}` : `${t
 <body>
   <header class="site">
     <div class="wrap">
-      <a class="logo" href="/">Noche<span>Madrid</span></a>
+      <a class="logo" href="/" aria-label="GozaTmadriz">Goza<span>T</span>madriz</a>
       <nav class="days" aria-label="Días">
         {DAYS.map((d) => <a href={`/dia/${d.key}/`}>{d.label}</a>)}
       </nav>

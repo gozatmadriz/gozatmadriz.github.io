@@ -57,7 +57,7 @@ export function eventToVevent(e: PartyEvent, pageUrl: string) {
 
 export function buildCalendar(name: string, events: PartyEvent[], urlFor: (e: PartyEvent) => string) {
   const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NocheMadrid//Fiestas//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GozaTmadriz//Fiestas//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${esc(name)}`, 'X-WR-TIMEZONE:Europe/Madrid', 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H',
     ...VTIMEZONE,
     ...events.flatMap((e) => eventToVevent(e, urlFor(e))),

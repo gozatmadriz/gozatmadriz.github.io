@@ -1,4 +1,4 @@
-# NocheMadrid
+# GozaTmadriz
 
 Directorio de fiestas y discotecas de Madrid, filtrable por día, zona, música, precio y valoración. Es una web estática hecha con Astro: carga rápido y se aloja gratis. Se monetiza con publicidad y enlaces de afiliado, sin suscripciones.
 

@@ -10,5 +10,5 @@ export function getStaticPaths() {
 }
 export const GET: APIRoute = ({ props, site }) => {
   const club = props.club as (typeof CLUBS)[number];
-  return icsResponse(buildCalendar(`Fiestas de ${club.name} · NocheMadrid`, EVENTS.filter((e) => e.club === club.slug), (e) => eventUrl(e, site)));
+  return icsResponse(buildCalendar(`Fiestas de ${club.name} · GozaTmadriz`, EVENTS.filter((e) => e.club === club.slug), (e) => eventUrl(e, site)));
 };

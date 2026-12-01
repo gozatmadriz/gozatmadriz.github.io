@@ -1,6 +1,6 @@
 // Configuración general del sitio. Edita aquí nombre, AdSense y afiliados.
 export const SITE = {
-  name: 'NocheMadrid',
+  name: 'GozaTmadriz',
   tagline: 'Fiestas y discotecas en Madrid, día a día',
   description:
     'Encuentra qué discotecas y fiestas abren hoy en Madrid. Filtra por día, zona, estilo de música, precio y valoración.',
