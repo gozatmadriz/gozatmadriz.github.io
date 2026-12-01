@@ -6,6 +6,8 @@ export const SITE = {
     '¿Dónde salir de fiesta en Madrid? Discotecas abiertas hoy, fiestas con entradas, valoraciones de Google y mapa por zonas. Gratis y sin registro.',
   // Código de verificación de Google Search Console (solo el valor de content="…")
   googleVerification: 'riLlVX0cbmkhBQF0b4umZtrxEucKoNr15wi4XcpmiyE',
+  // Verificación de impact.com (programa de afiliados de Fever)
+  impactVerification: 'cf7993d1-4164-4237-8a90-a7592e7cbc12',
   // ID de editor de Google AdSense (ca-pub-XXXXXXXXXXXXXXXX). Vacío = se muestran huecos de prueba.
   adsenseClient: '',
   // IDs de bloques de anuncio (data-ad-slot) que crees en AdSense

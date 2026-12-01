@@ -17,6 +17,7 @@ const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="canonical" href={canonical} />
   {import.meta.env.PUBLIC_PREVIEW && <meta name="robots" content="noindex, nofollow" />}
   {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+  {SITE.impactVerification && <meta name="impact-site-verification" value={SITE.impactVerification} />}
   <meta name="theme-color" content="#0d0b14" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={SITE.name} />
