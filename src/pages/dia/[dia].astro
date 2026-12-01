@@ -25,7 +25,7 @@ const maybe = CLUBS.filter((c) => c.status !== 'dudosa' && maybeOn(c, day.key));
   intro={intros[day.key]}
   clubs={open}
   maybe={maybe}
-  maybeTitle={`Puede que abran el ${lower}`}
+  maybeTitle="Las salas mejor valoradas"
   crumb={day.label}
   relatedTitle="Otros días"
   related={DAYS.filter((d) => d.key !== day.key).map((d) => ({ href: `/dia/${d.key}/`, label: `Discotecas el ${d.label.toLowerCase()}` }))}

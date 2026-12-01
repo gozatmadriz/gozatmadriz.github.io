@@ -40,12 +40,62 @@ const jsonLd = {
   ) : <p class="lead">Todavía no hay locales confirmados aquí.</p>}
   {maybeSorted.length > 0 && (
     <>
-      <h2>{maybeTitle}</h2>
-      <p class="lead">No tenemos sus días confirmados: compruébalo en su web o redes antes de ir.</p>
-      <div class="grid">{maybeSorted.map((c) => <ClubCard club={c} maybe />)}</div>
+      <div class="top-head">
+        <div>
+          <h2>{maybeTitle}</h2>
+          <p class="lead">Más discotecas de Madrid para elegir. Consulta su horario en su web antes de ir.</p>
+        </div>
+        <form class="seg" id="top-sort" role="radiogroup" aria-label="Ordenar" onsubmit="return false">
+          <label><input type="radio" name="s" value="rating" checked /><span>★ Valoración</span></label>
+          <label><input type="radio" name="s" value="price" /><span>€ Precio</span></label>
+          <label><input type="radio" name="s" value="near" /><span>📍 Más cerca de mí</span></label>
+        </form>
+      </div>
+      <p class="geo-msg" id="top-geo" hidden></p>
+      <div class="grid" id="top-grid">{maybeSorted.map((c) => <ClubCard club={c} />)}</div>
     </>
   )}
   <p class="note" style="margin-top:28px">Valoraciones públicas de Google y TripAdvisor a {RATINGS_DATE}. Información orientativa.</p>
   <h2>{relatedTitle}</h2>
   <div class="chips">{related.map((r) => <a class="chip" href={r.href}>{r.label}</a>)}</div>
 </Base>
+
+<script>
+  import { km, fmtKm, locate } from '../lib/geo';
+  const form = document.getElementById('top-sort') as HTMLFormElement | null;
+  const grid = document.getElementById('top-grid');
+  const msg = document.getElementById('top-geo');
+  if (form && grid && msg) {
+    const cards = [...grid.querySelectorAll<HTMLElement>('.card')];
+    let me: { lat: number; lng: number } | null = null;
+    const dist = (c: HTMLElement) => (me && c.dataset.lat ? km(me, { lat: +c.dataset.lat, lng: +c.dataset.lng! }) : Infinity);
+    const price = (c: HTMLElement) => (c.dataset.price === '' ? 999 : +c.dataset.price!);
+    form.addEventListener('change', async () => {
+      let s = new FormData(form).get('s') as string;
+      if (s === 'near' && !me) {
+        msg.hidden = false; msg.textContent = 'Buscando tu ubicación…';
+        try { me = await locate(); msg.hidden = true; }
+        catch (e) { msg.textContent = `${(e as Error).message}. Ordenamos por valoración.`; s = 'rating'; (form.querySelector('input[value=rating]') as HTMLInputElement).checked = true; }
+      }
+      const cmp = s === 'price' ? (a: HTMLElement, b: HTMLElement) => price(a) - price(b) || +b.dataset.rating! - +a.dataset.rating!
+        : s === 'near' ? (a: HTMLElement, b: HTMLElement) => dist(a) - dist(b)
+        : (a: HTMLElement, b: HTMLElement) => +b.dataset.rating! - +a.dataset.rating! || +b.dataset.reviews! - +a.dataset.reviews!;
+      cards.sort(cmp).forEach((c) => {
+        grid.appendChild(c);
+        const box = c.querySelector<HTMLElement>('.dist')!; const d = dist(c);
+        box.hidden = !isFinite(d); if (isFinite(d)) box.querySelector('dd')!.textContent = fmtKm(d);
+      });
+    });
+  }
+</script>
+<style>
+  .top-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin: 32px 0 14px; }
+  .top-head h2 { margin: 0 0 6px; }
+  .top-head .lead { margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; cursor: pointer; color: var(--muted); white-space: nowrap; }
+  .seg input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent-2); }
+  .geo-msg { color: var(--star); font-size: .88rem; }
+</style>

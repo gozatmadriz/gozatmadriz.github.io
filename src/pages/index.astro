@@ -76,8 +76,17 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     {sorted.map((c) => <ClubCard club={c} />)}
   </div>
   <section id="maybe-wrap" hidden>
-    <h2 class="maybe-title">Puede que abran <span id="maybe-day"></span></h2>
-    <p class="lead small">No tenemos sus días confirmados: compruébalo en su web o redes antes de ir.</p>
+    <div class="top-head">
+      <div>
+        <h2 class="maybe-title">Las salas mejor valoradas</h2>
+        <p class="lead small">Más discotecas de Madrid para esta noche. Consulta su horario en su web antes de ir.</p>
+      </div>
+      <form class="seg" id="sort2" role="radiogroup" aria-label="Ordenar las salas mejor valoradas" onsubmit="return false">
+        <label><input type="radio" name="s2" value="rating" checked /><span>★ Valoración</span></label>
+        <label><input type="radio" name="s2" value="price" /><span>€ Precio</span></label>
+        <label><input type="radio" name="s2" value="near" /><span>📍 Más cerca de mí</span></label>
+      </form>
+    </div>
     <div class="grid" id="maybe"></div>
   </section>
   <p class="empty" id="empty" hidden>No hay resultados con esos filtros. Prueba con otro día o zona.</p>
@@ -128,6 +137,8 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
     async function apply() {
       const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
       if (f.sort === 'near' && !(await ensureLocation())) f.sort = 'rating';
+      let s2 = (new FormData(sort2).get('s2') as string) || 'rating';
+      if (s2 === 'near' && !(await ensureLocation())) { s2 = 'rating'; (sort2.querySelector('input[value=rating]') as HTMLInputElement).checked = true; }
       const q = norm(f.q || '');
       const base = cards.filter((c) => {
         const d = c.dataset;
@@ -148,7 +159,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
         name: (a, b) => a.dataset.name!.localeCompare(b.dataset.name!, 'es'),
       };
       const sorter = cmp[f.sort] ?? cmp.rating;
-      sure.sort(sorter); maybe.sort(sorter);
+      sure.sort(sorter); maybe.sort(cmp[s2] ?? cmp.rating);
       cards.forEach((c) => (c.hidden = true));
       for (const [list, target] of [[sure, grid], [maybe, maybeGrid]] as const) {
         list.forEach((c) => {
@@ -157,14 +168,11 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
           const d = distOf(c);
           dist.hidden = !isFinite(d);
           if (isFinite(d)) dist.querySelector('dd')!.textContent = fmtKm(d);
-          c.querySelector('.maybe-badge')?.remove();
-          if (target === maybeGrid) c.querySelector('h3')!.insertAdjacentHTML('afterend', '<span class="maybe-badge">Día sin confirmar</span>');
         });
       }
       maybeWrap.hidden = maybe.length === 0;
-      document.getElementById('maybe-day')!.textContent = f.day ? LABELS[f.day] : '';
       count.textContent = f.day
-        ? `${sure.length} con apertura confirmada ${LABELS[f.day]}${maybe.length ? ` · ${maybe.length} por confirmar` : ''}`
+        ? `${sure.length} ${sure.length === 1 ? 'abre' : 'abren'} ${LABELS[f.day]} seguro${maybe.length ? ` · ${maybe.length} salas mejor valoradas más abajo` : ''}`
         : `${sure.length} ${sure.length === 1 ? 'sitio' : 'sitios'}`;
       empty.hidden = sure.length + maybe.length > 0;
       label.textContent = !f.day ? 'esta semana' : f.day === madridNightKey() ? 'hoy' : LABELS[f.day];
@@ -172,6 +180,8 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
       history.replaceState(null, '', qs.toString() ? `?${qs}` : location.pathname);
     }
     form.addEventListener('change', apply);
+    const sort2 = document.getElementById('sort2') as HTMLFormElement;
+    sort2.addEventListener('change', apply);
     let t: number; form.q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(apply, 150); });
     apply();
   </script>
@@ -197,5 +207,11 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
   .lead.small { font-size: .9rem; }
   .empty { color: var(--muted); text-align: center; padding: 30px; }
   :global(.card[hidden]) { display: none; }
-  :global(.maybe-badge) { align-self: flex-start; font-size: .72rem; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+  .top-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .top-head .lead { margin: 0; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: .9rem; cursor: pointer; color: var(--muted); white-space: nowrap; }
+  .seg input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent-2); }
 </style>
