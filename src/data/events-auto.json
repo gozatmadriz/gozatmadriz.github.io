@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T13:23:22.029Z",
+  "updatedAt": "2026-12-02T07:41:04.610Z",
   "source": "fever",
   "events": [
     {
@@ -37,6 +37,24 @@
       "source": "https://feverup.com/m/863514",
       "mid": "863514",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-el-sol-la-capital-del-perreo-pedro-ladroga-dj-set-2026-12-03",
+      "club": "sala-el-sol",
+      "title": "La Capital del Perreo: PEDRO LADROGA DJ SET",
+      "date": "2026-12-03",
+      "start": "23:59",
+      "end": "05:30",
+      "priceFrom": 11,
+      "age": "+18",
+      "description": "Pedro La Droga toma la cabina de El Sol con un DJ set",
+      "tags": [
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/852040",
+      "source": "https://feverup.com/m/852040",
+      "mid": "852040",
+      "firstSeen": "2026-12-02"
     },
     {
       "id": "siroco-antipop-2026-12-03",
@@ -455,7 +473,7 @@
       "date": "2026-12-19",
       "start": "23:59",
       "end": "06:00",
-      "priceFrom": 12,
+      "priceFrom": 15,
       "age": "+18",
       "description": "🔊 Una sesión de reggaetón de sótano diseñada para bailar cerca",
       "tags": [
