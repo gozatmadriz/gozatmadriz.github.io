@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:41:04.610Z",
+  "updatedAt": "2026-12-03T07:44:52.801Z",
   "source": "fever",
   "events": [
     {
@@ -137,7 +137,7 @@
       "date": "2026-12-05",
       "start": "18:00",
       "end": "06:00",
-      "priceFrom": 45,
+      "priceFrom": 25,
       "priceText": "Precio del tramo actual; sube según se agotan",
       "age": "+18",
       "lineup": "Cloudy, Ben Sims, CHLÄR, Dax J, Oguz, 999999999, Colin Benders",
