@@ -1,25 +1,7 @@
 {
-  "updatedAt": "2026-12-03T18:23:55.843Z",
+  "updatedAt": "2026-12-04T06:24:47.271Z",
   "source": "fever",
   "events": [
-    {
-      "id": "siroco-el-bloke-perreo-clandestino-2026-12-02",
-      "club": "siroco",
-      "title": "El Bloke Perreo Clandestino",
-      "date": "2026-12-02",
-      "start": "23:59",
-      "end": "05:00",
-      "priceFrom": 12,
-      "age": "+18",
-      "description": "Una sesión de dj sets con Geniu555, Biokarlito y Valensk8",
-      "tags": [
-        "Reggaeton"
-      ],
-      "ticketUrl": "https://feverup.com/m/863501",
-      "source": "https://feverup.com/m/863501",
-      "mid": "863501",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "cafe-berlin-dance-afrika-dj-mois-dj-chris-rose-2026-12-03",
       "club": "cafe-berlin",
@@ -683,7 +665,7 @@
       "title": "LOOP NYD Festival 2027",
       "date": "2027-01-01",
       "start": "17:00",
-      "priceFrom": 45,
+      "priceFrom": 50,
       "age": "+18",
       "lineup": "Paco Osuna, Marco Carola y más",
       "description": "Más de 20 horas de festival en 6 áreas para empezar el año, hasta la mañana del 2 de enero.",
@@ -865,6 +847,25 @@
       "source": "https://feverup.com/m/850814",
       "mid": "850814",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-24-aniversario-de-fabrik-2027-06-05",
+      "club": "fabrik",
+      "title": "24 Aniversario de FABRIK",
+      "date": "2027-06-05",
+      "start": "17:00",
+      "end": "17:00",
+      "priceFrom": 20,
+      "age": "+18",
+      "description": "La celebración por todo lo alto del 24 aniversario del club más importante de la península",
+      "tags": [
+        "Especial",
+        "Aniversario"
+      ],
+      "ticketUrl": "https://feverup.com/m/850815",
+      "source": "https://feverup.com/m/850815",
+      "mid": "850815",
+      "firstSeen": "2026-12-04"
     }
   ]
 }
