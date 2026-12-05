@@ -1,60 +1,7 @@
 {
-  "updatedAt": "2026-12-04T17:28:14.431Z",
+  "updatedAt": "2026-12-05T06:21:04.793Z",
   "source": "fever",
   "events": [
-    {
-      "id": "cafe-berlin-dance-afrika-dj-mois-dj-chris-rose-2026-12-03",
-      "club": "cafe-berlin",
-      "title": "Dance Afrika • Dj Mois & Dj Chris Rose",
-      "date": "2026-12-03",
-      "start": "23:45",
-      "end": "05:30",
-      "priceFrom": 10,
-      "age": "+18",
-      "description": "Una sesión de dj con afrobeat, amapiano y sonidos afrohouse 🥁 La percusión africana se une a ritmos de música negra",
-      "tags": [
-        "Afro"
-      ],
-      "ticketUrl": "https://feverup.com/m/863514",
-      "source": "https://feverup.com/m/863514",
-      "mid": "863514",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "sala-el-sol-la-capital-del-perreo-pedro-ladroga-dj-set-2026-12-03",
-      "club": "sala-el-sol",
-      "title": "La Capital del Perreo: PEDRO LADROGA DJ SET",
-      "date": "2026-12-03",
-      "start": "23:59",
-      "end": "05:30",
-      "priceFrom": 11,
-      "age": "+18",
-      "description": "Pedro La Droga toma la cabina de El Sol con un DJ set",
-      "tags": [
-        "Reggaeton"
-      ],
-      "ticketUrl": "https://feverup.com/m/852040",
-      "source": "https://feverup.com/m/852040",
-      "mid": "852040",
-      "firstSeen": "2026-12-02"
-    },
-    {
-      "id": "siroco-antipop-2026-12-03",
-      "club": "siroco",
-      "title": "AntiPop",
-      "date": "2026-12-03",
-      "priceFrom": 10,
-      "age": "+18",
-      "description": "Una cita de música electrónica con Unibaser, Hugo Thiel e Isasti.Zip 🌙 Cinco horas y un minuto para vivir la noche en Siroco",
-      "tags": [
-        "Indie",
-        "Pop"
-      ],
-      "ticketUrl": "https://feverup.com/m/863385",
-      "source": "https://feverup.com/m/863385",
-      "mid": "863385",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "sala-strong-kinyxx-fetish-2026-12-04",
       "club": "sala-strong",
@@ -594,6 +541,23 @@
       "firstSeen": "2026-12-04"
     },
     {
+      "id": "planet-club-nochebuena-2026-12-24",
+      "club": "planet-club",
+      "title": "Nochebuena",
+      "date": "2026-12-24",
+      "priceFrom": 15,
+      "description": "🎄 Celebra una fiesta especial de Nochebuena después de la cena en el centro de Madrid",
+      "tags": [
+        "Especial",
+        "Navidad",
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/866880",
+      "source": "https://feverup.com/m/866880",
+      "mid": "866880",
+      "firstSeen": "2026-12-05"
+    },
+    {
       "id": "siroco-gusano-club-w-gabriel-belabbas-2026-12-26",
       "club": "siroco",
       "title": "Gusano Club w/ Gabriel Belabbas",
@@ -785,6 +749,24 @@
       "source": "https://feverup.com/m/863543",
       "mid": "863543",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "planet-club-nochebuena-2026-12-31",
+      "club": "planet-club",
+      "title": "Nochebuena",
+      "date": "2026-12-31",
+      "priceFrom": 25,
+      "description": "Celebra una noche de fin de año en el centro de Madrid con tus amigos",
+      "tags": [
+        "Especial",
+        "Nochevieja",
+        "Navidad",
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/866885",
+      "source": "https://feverup.com/m/866885",
+      "mid": "866885",
+      "firstSeen": "2026-12-05"
     },
     {
       "id": "fabrik-loop-nyd-2027-01-01",
