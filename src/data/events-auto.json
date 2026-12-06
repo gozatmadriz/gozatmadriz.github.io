@@ -1,82 +1,7 @@
 {
-  "updatedAt": "2026-12-05T17:16:05.551Z",
+  "updatedAt": "2026-12-06T06:17:55.900Z",
   "source": "fever",
   "events": [
-    {
-      "id": "sala-strong-kinyxx-fetish-2026-12-04",
-      "club": "sala-strong",
-      "title": "KINYXX: Fet!sh Edition",
-      "date": "2026-12-04",
-      "start": "23:00",
-      "priceFrom": 17,
-      "age": "+18",
-      "description": "Noche queer-fetish de house a techno, con dress code atrevido.",
-      "tags": [
-        "House",
-        "Techno",
-        "LGTBIQ+"
-      ],
-      "ticketUrl": "https://feverup.com/m/504135",
-      "source": "https://feverup.com/m/504135",
-      "mid": "504135",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "cafe-berlin-la-ropa-2026-12-04",
-      "club": "cafe-berlin",
-      "title": "La Ropa",
-      "date": "2026-12-04",
-      "start": "23:45",
-      "end": "06:00",
-      "priceFrom": 10,
-      "priceText": "Entrada sin bebida (+ gastos)",
-      "age": "+18",
-      "lineup": "Miguel Agnes & Sasa Yagüe",
-      "tags": [
-        "House"
-      ],
-      "ticketUrl": "https://feverup.com/m/857350",
-      "source": "https://feverup.com/m/857350",
-      "mid": "857350",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "sala-el-sol-guacamayo-tropical-2026-12-04",
-      "club": "sala-el-sol",
-      "title": "Guacamayo Tropical",
-      "date": "2026-12-04",
-      "start": "23:59",
-      "end": "06:00",
-      "priceFrom": 16,
-      "priceText": "Entrada + copa, 14 € + gastos (1.er tramo)",
-      "age": "+18",
-      "tags": [
-        "Latino",
-        "Tropical"
-      ],
-      "ticketUrl": "https://feverup.com/m/851954",
-      "source": "https://feverup.com/m/851954",
-      "mid": "851954",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "siroco-pogo-club-2026-12-04",
-      "club": "siroco",
-      "title": "Pogo Club",
-      "date": "2026-12-04",
-      "start": "23:59",
-      "priceFrom": 18,
-      "age": "+18",
-      "description": "Una cita de música electrónica en Siroco, en Madrid",
-      "tags": [
-        "Indie",
-        "Pop"
-      ],
-      "ticketUrl": "https://feverup.com/m/868052",
-      "source": "https://feverup.com/m/868052",
-      "mid": "868052",
-      "firstSeen": "2026-12-04"
-    },
     {
       "id": "fabrik-code-23-aniversario-2026-12-05",
       "club": "fabrik",
@@ -848,7 +773,7 @@
       "title": "Fatima Hajji All Night Long",
       "date": "2027-01-16",
       "start": "22:00",
-      "priceFrom": 38,
+      "priceFrom": 40,
       "age": "+18",
       "lineup": "Fatima Hajji b2b Héctor Oaks (vinilo)",
       "description": "La noche anual de Fatima Hajji en Fabrik, por quinto año consecutivo.",
@@ -952,6 +877,24 @@
       "source": "https://feverup.com/m/863634",
       "mid": "863634",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-el-sol-1111-en-sala-el-sol-madrid-2027-2027-03-05",
+      "club": "sala-el-sol",
+      "title": "1111 en Sala El Sol, Madrid 2027",
+      "date": "2027-03-05",
+      "start": "20:30",
+      "end": "20:30",
+      "priceFrom": 18,
+      "description": "Un directo de 1111 en España 👉 Un concierto lleno de energía y ritmo",
+      "tags": [
+        "Indie",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/677129",
+      "source": "https://feverup.com/m/677129",
+      "mid": "677129",
+      "firstSeen": "2026-12-06"
     },
     {
       "id": "fabrik-la-resistencia-2027-03-06",
