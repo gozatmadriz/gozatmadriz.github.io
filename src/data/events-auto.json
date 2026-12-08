@@ -1,62 +1,7 @@
 {
-  "updatedAt": "2026-12-07T06:42:32.579Z",
+  "updatedAt": "2026-12-08T06:23:46.236Z",
   "source": "fever",
   "events": [
-    {
-      "id": "sala-morocco-rumba-colombiana-2026-12-06",
-      "club": "sala-morocco",
-      "title": "Rumba Colombiana: Día de las Velitas",
-      "date": "2026-12-06",
-      "start": "20:00",
-      "priceFrom": 13,
-      "priceText": "Entrada + copa",
-      "tags": [
-        "Latino",
-        "Especial"
-      ],
-      "ticketUrl": "https://feverup.com/m/850244",
-      "source": "https://feverup.com/m/850244",
-      "mid": "850244",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "cafe-berlin-lescat-night-2026-12-06",
-      "club": "cafe-berlin",
-      "title": "Lescat Night",
-      "date": "2026-12-06",
-      "start": "23:45",
-      "end": "06:00",
-      "priceFrom": 10,
-      "priceText": "Entrada sin bebida (+ gastos)",
-      "lineup": "Demattei, Gino Gentili, Nahuel Farina b2b Nico Spina",
-      "tags": [
-        "House",
-        "Techno"
-      ],
-      "ticketUrl": "https://feverup.com/m/857355",
-      "source": "https://feverup.com/m/857355",
-      "mid": "857355",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "siroco-citrus-only-acid-2026-12-06",
-      "club": "siroco",
-      "title": "Citrus Only Acid",
-      "date": "2026-12-06",
-      "start": "23:59",
-      "end": "06:00",
-      "priceFrom": 16,
-      "priceText": "Entrada + consumición",
-      "age": "+18",
-      "tags": [
-        "Techno",
-        "Acid"
-      ],
-      "ticketUrl": "https://feverup.com/m/843447",
-      "source": "https://feverup.com/m/843447",
-      "mid": "843447",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "siroco-nowner-club-2026-12-07",
       "club": "siroco",
