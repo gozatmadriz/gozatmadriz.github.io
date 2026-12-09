@@ -1,25 +1,7 @@
 {
-  "updatedAt": "2026-12-08T06:23:46.236Z",
+  "updatedAt": "2026-12-09T07:02:27.774Z",
   "source": "fever",
   "events": [
-    {
-      "id": "siroco-nowner-club-2026-12-07",
-      "club": "siroco",
-      "title": "Nowner Club",
-      "date": "2026-12-07",
-      "start": "23:59",
-      "end": "06:00",
-      "priceFrom": 12,
-      "priceText": "Entrada sin consumición, válida hasta la 1:30",
-      "age": "+18",
-      "tags": [
-        "Electrónica"
-      ],
-      "ticketUrl": "https://feverup.com/m/852105",
-      "source": "https://feverup.com/m/852105",
-      "mid": "852105",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "siroco-azyphera-bright-sessions-2026-12-09",
       "club": "siroco",
