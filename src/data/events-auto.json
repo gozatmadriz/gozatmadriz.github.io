@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:02:27.774Z",
+  "updatedAt": "2026-12-10T07:07:15.274Z",
   "source": "fever",
   "events": [
     {
@@ -750,6 +750,24 @@
       "firstSeen": "2026-12-01"
     },
     {
+      "id": "sala-la-riviera-triangulo-de-amor-bizarro-2027-03-12",
+      "club": "sala-la-riviera",
+      "title": "Triángulo de Amor Bizarro",
+      "date": "2027-03-12",
+      "start": "21:00",
+      "end": "21:00",
+      "priceFrom": 22,
+      "description": "Un directo de Triángulo de Amor Bizarro en España 👉 Un concierto lleno de energía y ritmo",
+      "tags": [
+        "Electrónica",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/601750",
+      "source": "https://feverup.com/m/601750",
+      "mid": "601750",
+      "firstSeen": "2026-12-10"
+    },
+    {
       "id": "fabrik-24-aniversario-de-fabrik-2027-06-05",
       "club": "fabrik",
       "title": "24 Aniversario de FABRIK",
@@ -767,6 +785,25 @@
       "source": "https://feverup.com/m/850815",
       "mid": "850815",
       "firstSeen": "2026-12-04"
+    },
+    {
+      "id": "fabrik-nexus-festival-2027-2027-06-12",
+      "club": "fabrik",
+      "title": "NEXUS FESTIVAL 2027",
+      "date": "2027-06-12",
+      "start": "12:00",
+      "end": "12:00",
+      "priceFrom": 30,
+      "age": "+18",
+      "description": "La sexta edición de Nexus Festival, el festival de HARD más grande de España",
+      "tags": [
+        "Hardcore",
+        "Hardstyle"
+      ],
+      "ticketUrl": "https://feverup.com/m/664038",
+      "source": "https://feverup.com/m/664038",
+      "mid": "664038",
+      "firstSeen": "2026-12-10"
     }
   ]
 }
