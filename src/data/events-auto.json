@@ -1,25 +1,7 @@
 {
-  "updatedAt": "2026-12-10T17:58:56.692Z",
+  "updatedAt": "2026-12-11T07:00:14.400Z",
   "source": "fever",
   "events": [
-    {
-      "id": "siroco-azyphera-bright-sessions-2026-12-09",
-      "club": "siroco",
-      "title": "Azyphera Bright Sessions",
-      "date": "2026-12-09",
-      "start": "23:59",
-      "priceFrom": 12,
-      "age": "+18",
-      "description": "Una sesión de electronic para quienes siguen la escena dj",
-      "tags": [
-        "Indie",
-        "Pop"
-      ],
-      "ticketUrl": "https://feverup.com/m/867863",
-      "source": "https://feverup.com/m/867863",
-      "mid": "867863",
-      "firstSeen": "2026-12-04"
-    },
     {
       "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-10",
       "club": "cafe-berlin",
@@ -532,7 +514,7 @@
       "title": "LOOP NYD Festival 2027",
       "date": "2027-01-01",
       "start": "17:00",
-      "priceFrom": 50,
+      "priceFrom": 55,
       "age": "+18",
       "lineup": "Paco Osuna, Marco Carola y más",
       "description": "Más de 20 horas de festival en 6 áreas para empezar el año, hasta la mañana del 2 de enero.",
