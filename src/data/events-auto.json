@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T07:00:14.400Z",
+  "updatedAt": "2026-12-11T17:57:08.075Z",
   "source": "fever",
   "events": [
     {
@@ -116,6 +116,23 @@
       "firstSeen": "2026-12-01"
     },
     {
+      "id": "cafe-berlin-blend-mauro-noguero-marcos-boricua-nacho-larache-2026-12-12",
+      "club": "cafe-berlin",
+      "title": "Blend · Mauro Noguero + Marcos Boricua + Nacho Larache",
+      "date": "2026-12-12",
+      "start": "23:45",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "Una sesión de música de baile que recorre house, disco y soul",
+      "tags": [
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/874335",
+      "source": "https://feverup.com/m/874335",
+      "mid": "874335",
+      "firstSeen": "2026-12-11"
+    },
+    {
       "id": "siroco-squalo-club-2026-12-12",
       "club": "siroco",
       "title": "Squalo Club",
@@ -169,6 +186,41 @@
       "source": "https://feverup.com/m/867972",
       "mid": "867972",
       "firstSeen": "2026-12-04"
+    },
+    {
+      "id": "sala-el-sol-pogo-dj-thank-you-valium-pogo-djs-2026-12-18",
+      "club": "sala-el-sol",
+      "title": "Pogo: Dj Thank You + Valium + Pogo djs",
+      "date": "2026-12-18",
+      "start": "23:59",
+      "priceFrom": 22,
+      "age": "+18",
+      "description": "Una noche de sesiones electrónicas en la sala El Sol",
+      "tags": [
+        "Indie",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/874658",
+      "source": "https://feverup.com/m/874658",
+      "mid": "874658",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "id": "siroco-mercromina-club-2026-12-18",
+      "club": "siroco",
+      "title": "Mercromina Club",
+      "date": "2026-12-18",
+      "start": "23:59",
+      "priceFrom": 16,
+      "age": "+18",
+      "description": "🎛️ Dos plantas y dos DJ sets para la última fecha del año",
+      "tags": [
+        "Reggaeton"
+      ],
+      "ticketUrl": "https://feverup.com/m/874632",
+      "source": "https://feverup.com/m/874632",
+      "mid": "874632",
+      "firstSeen": "2026-12-11"
     },
     {
       "id": "fabrik-masters-of-hardcore-2026-12-19",
@@ -341,7 +393,7 @@
       "date": "2026-12-31",
       "start": "00:30",
       "end": "07:00",
-      "priceFrom": 75,
+      "priceFrom": 80,
       "priceText": "Precio del segundo tramo",
       "age": "+18",
       "lineup": "Alvama Ice",
@@ -657,6 +709,25 @@
       "firstSeen": "2026-12-01"
     },
     {
+      "id": "independance-club-la-faraona-tardeo-de-flamenquito-y-rumbas-2027-02-06",
+      "club": "independance-club",
+      "title": "La Faraona - Tardeo de Flamenquito y Rumbas",
+      "date": "2027-02-06",
+      "start": "18:00",
+      "end": "23:30",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "Un tardeo de flamenquito y rumbas para cantar y bailar",
+      "tags": [
+        "Tardeo",
+        "Latino"
+      ],
+      "ticketUrl": "https://feverup.com/m/874571",
+      "source": "https://feverup.com/m/874571",
+      "mid": "874571",
+      "firstSeen": "2026-12-11"
+    },
+    {
       "id": "fabrik-techno-flamenco-xxl-2027-02-06",
       "club": "fabrik",
       "title": "Techno Flamenco XXL",
@@ -673,6 +744,26 @@
       "source": "https://feverup.com/m/745903",
       "mid": "745903",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-club-gran-fiesta-de-carnaval-2027-02-06",
+      "club": "independance-club",
+      "title": "Gran Fiesta de Carnaval",
+      "date": "2027-02-06",
+      "start": "23:30",
+      "priceFrom": 11,
+      "age": "+18",
+      "description": "Una fiesta type:gig de Carnaval con concurso de disfraces y premios",
+      "tags": [
+        "Especial",
+        "Carnaval",
+        "Techno",
+        "Indie"
+      ],
+      "ticketUrl": "https://feverup.com/m/874493",
+      "source": "https://feverup.com/m/874493",
+      "mid": "874493",
+      "firstSeen": "2026-12-11"
     },
     {
       "id": "independance-club-la-noche-de-las-reinas-del-pop-pop-queens-party-2027-02-13",
