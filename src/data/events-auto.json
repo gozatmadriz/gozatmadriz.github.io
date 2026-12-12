@@ -1,62 +1,7 @@
 {
-  "updatedAt": "2026-12-11T17:57:08.075Z",
+  "updatedAt": "2026-12-12T06:48:09.933Z",
   "source": "fever",
   "events": [
-    {
-      "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-10",
-      "club": "cafe-berlin",
-      "title": "Dance Afrika • Dj Mois & Dj MBA",
-      "date": "2026-12-10",
-      "start": "23:45",
-      "end": "05:30",
-      "priceFrom": 10,
-      "age": "+18",
-      "description": "Una sesión de dj entre afrobeat, electronic, electronica y world 🥁 El amapiano, afrohouse y afrobeats se unen a la percusión africana",
-      "tags": [
-        "Afro"
-      ],
-      "ticketUrl": "https://feverup.com/m/863468",
-      "source": "https://feverup.com/m/863468",
-      "mid": "863468",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "sala-el-sol-mimis-2026-12-10",
-      "club": "sala-el-sol",
-      "title": "Mimi's",
-      "date": "2026-12-10",
-      "start": "23:59",
-      "end": "05:30",
-      "priceFrom": 11,
-      "priceText": "Entrada + copa, 10 € + gastos (1.er tramo)",
-      "age": "+18",
-      "tags": [
-        "Pop",
-        "Indie"
-      ],
-      "ticketUrl": "https://feverup.com/m/857391",
-      "source": "https://feverup.com/m/857391",
-      "mid": "857391",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "siroco-raw-17-2026-12-10",
-      "club": "siroco",
-      "title": "Raw #17",
-      "date": "2026-12-10",
-      "start": "23:59",
-      "end": "05:00",
-      "priceFrom": 10,
-      "priceText": "Entrada + consumición",
-      "age": "+18",
-      "tags": [
-        "Techno"
-      ],
-      "ticketUrl": "https://feverup.com/m/857466",
-      "source": "https://feverup.com/m/857466",
-      "mid": "857466",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "siroco-err-itmo-2026-12-11",
       "club": "siroco",
