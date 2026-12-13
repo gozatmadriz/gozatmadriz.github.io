@@ -1,44 +1,7 @@
 {
-  "updatedAt": "2026-12-12T06:48:09.933Z",
+  "updatedAt": "2026-12-13T07:23:56.408Z",
   "source": "fever",
   "events": [
-    {
-      "id": "siroco-err-itmo-2026-12-11",
-      "club": "siroco",
-      "title": "ERR.ITMO",
-      "date": "2026-12-11",
-      "start": "23:59",
-      "end": "06:00",
-      "priceFrom": 14,
-      "age": "+18",
-      "description": "🎛️ Una sesión de música electrónica y cultura de club llegada de Bilbao",
-      "tags": [
-        "Techno",
-        "House"
-      ],
-      "ticketUrl": "https://feverup.com/m/863538",
-      "source": "https://feverup.com/m/863538",
-      "mid": "863538",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "sala-el-sol-la-vaina-presenta-hallaca-soundtrack-2026-12-11",
-      "club": "sala-el-sol",
-      "title": "LA VAINA presenta HALLACA SOUNDTRACK",
-      "date": "2026-12-11",
-      "priceFrom": 17,
-      "age": "+18",
-      "description": "Una party temática con latin_tropical, reggaeton y sabor caribeño 🎄 Canciones navideñas, gaitas y éxitos de ayer y hoy 🫔 Ata hallacas, afronta el reto del tequeño y…",
-      "tags": [
-        "Reggaeton",
-        "Latino",
-        "Afro"
-      ],
-      "ticketUrl": "https://feverup.com/m/863601",
-      "source": "https://feverup.com/m/863601",
-      "mid": "863601",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "independance-ruta-del-bacalao-2026-12-12",
       "club": "independance-club",
@@ -578,6 +541,24 @@
       "source": "https://feverup.com/m/842511",
       "mid": "842511",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-club-kpop-party-2027-01-15",
+      "club": "independance-club",
+      "title": "Kpop Party",
+      "date": "2027-01-15",
+      "start": "23:30",
+      "end": "05:30",
+      "priceFrom": 11,
+      "description": "Una fiesta kpop para bailar y cantar entre otros fans",
+      "tags": [
+        "Indie",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/843583",
+      "source": "https://feverup.com/m/843583",
+      "mid": "843583",
+      "firstSeen": "2026-12-13"
     },
     {
       "id": "fabrik-fatima-hajji-2027-01-16",
