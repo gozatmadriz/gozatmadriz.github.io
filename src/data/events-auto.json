@@ -1,7 +1,25 @@
 {
-  "updatedAt": "2026-12-14T07:24:35.453Z",
+  "updatedAt": "2026-12-14T17:57:38.399Z",
   "source": "fever",
   "events": [
+    {
+      "id": "siroco-azyphera-bright-sessions-2026-12-16",
+      "club": "siroco",
+      "title": "Azyphera Bright Sessions",
+      "date": "2026-12-16",
+      "start": "23:59",
+      "priceFrom": 12,
+      "age": "+18",
+      "description": "☀️ Una sesión de trance luminoso con energía solar en Siroco",
+      "tags": [
+        "Indie",
+        "Pop"
+      ],
+      "ticketUrl": "https://feverup.com/m/876400",
+      "source": "https://feverup.com/m/876400",
+      "mid": "876400",
+      "firstSeen": "2026-12-14"
+    },
     {
       "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-17",
       "club": "cafe-berlin",
@@ -100,7 +118,7 @@
       "date": "2026-12-19",
       "start": "23:59",
       "end": "06:00",
-      "priceFrom": 15,
+      "priceFrom": 14,
       "age": "+18",
       "description": "🔊 Una sesión de reggaetón de sótano diseñada para bailar cerca",
       "tags": [
@@ -200,6 +218,24 @@
       "source": "https://feverup.com/m/866880",
       "mid": "866880",
       "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "siroco-circuito-electrico-2026-12-25",
+      "club": "siroco",
+      "title": "Circuito Eléctrico",
+      "date": "2026-12-25",
+      "start": "23:59",
+      "priceFrom": 14,
+      "age": "+18",
+      "description": "Una cita con dj y música electrónica en Siroco, Madrid",
+      "tags": [
+        "Indie",
+        "Pop"
+      ],
+      "ticketUrl": "https://feverup.com/m/876407",
+      "source": "https://feverup.com/m/876407",
+      "mid": "876407",
+      "firstSeen": "2026-12-14"
     },
     {
       "id": "siroco-gusano-club-w-gabriel-belabbas-2026-12-26",
@@ -634,6 +670,25 @@
       "source": "https://feverup.com/m/874493",
       "mid": "874493",
       "firstSeen": "2026-12-11"
+    },
+    {
+      "id": "fabrik-code-182-2027-02-13",
+      "club": "fabrik",
+      "title": "CODE 182",
+      "date": "2027-02-13",
+      "start": "20:00",
+      "end": "06:00",
+      "priceFrom": 20,
+      "age": "+18",
+      "description": "La edición número 182 de CODE con varios estilos musicales y diferentes áreas",
+      "tags": [
+        "Techno",
+        "Electrónica"
+      ],
+      "ticketUrl": "https://feverup.com/m/866667",
+      "source": "https://feverup.com/m/866667",
+      "mid": "866667",
+      "firstSeen": "2026-12-14"
     },
     {
       "id": "independance-club-la-noche-de-las-reinas-del-pop-pop-queens-party-2027-02-13",
