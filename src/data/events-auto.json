@@ -1,63 +1,7 @@
 {
-  "updatedAt": "2026-12-13T07:23:56.408Z",
+  "updatedAt": "2026-12-14T07:24:35.453Z",
   "source": "fever",
   "events": [
-    {
-      "id": "independance-ruta-del-bacalao-2026-12-12",
-      "club": "independance-club",
-      "title": "Tardeo La Ruta del Bacalao",
-      "date": "2026-12-12",
-      "start": "17:00",
-      "end": "23:30",
-      "priceFrom": 11,
-      "priceText": "Entrada preferente sin cola con 1 copa",
-      "age": "+18",
-      "description": "Fiesta homenaje a la Ruta del Bacalao, de tarde.",
-      "tags": [
-        "Tardeo",
-        "Remember",
-        "Electrónica"
-      ],
-      "ticketUrl": "https://feverup.com/m/843804",
-      "source": "https://feverup.com/m/843804",
-      "mid": "843804",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "cafe-berlin-blend-mauro-noguero-marcos-boricua-nacho-larache-2026-12-12",
-      "club": "cafe-berlin",
-      "title": "Blend · Mauro Noguero + Marcos Boricua + Nacho Larache",
-      "date": "2026-12-12",
-      "start": "23:45",
-      "priceFrom": 10,
-      "age": "+18",
-      "description": "Una sesión de música de baile que recorre house, disco y soul",
-      "tags": [
-        "House"
-      ],
-      "ticketUrl": "https://feverup.com/m/874335",
-      "source": "https://feverup.com/m/874335",
-      "mid": "874335",
-      "firstSeen": "2026-12-11"
-    },
-    {
-      "id": "siroco-squalo-club-2026-12-12",
-      "club": "siroco",
-      "title": "Squalo Club",
-      "date": "2026-12-12",
-      "start": "23:59",
-      "end": "06:00",
-      "priceFrom": 16,
-      "priceText": "Entrada con consumición",
-      "age": "+18",
-      "tags": [
-        "Electrónica"
-      ],
-      "ticketUrl": "https://feverup.com/m/857483",
-      "source": "https://feverup.com/m/857483",
-      "mid": "857483",
-      "firstSeen": "2026-12-01"
-    },
     {
       "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-17",
       "club": "cafe-berlin",
