@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T17:57:38.399Z",
+  "updatedAt": "2026-12-15T07:02:43.557Z",
   "source": "fever",
   "events": [
     {
@@ -395,6 +395,25 @@
       "source": "https://feverup.com/m/704922",
       "mid": "704922",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "sala-el-sol-pogo-nochevieja-2026-12-31",
+      "club": "sala-el-sol",
+      "title": "Pogo Nochevieja",
+      "date": "2026-12-31",
+      "start": "23:59",
+      "priceFrom": 40,
+      "age": "+18",
+      "description": "Una party de electronica para despedir el año bailando juntes",
+      "tags": [
+        "Especial",
+        "Nochevieja",
+        "Hardcore"
+      ],
+      "ticketUrl": "https://feverup.com/m/876471",
+      "source": "https://feverup.com/m/876471",
+      "mid": "876471",
+      "firstSeen": "2026-12-15"
     },
     {
       "id": "sala-morocco-nochevieja-2026-12-31",
