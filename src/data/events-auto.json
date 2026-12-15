@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T07:02:43.557Z",
+  "updatedAt": "2026-12-15T17:51:30.435Z",
   "source": "fever",
   "events": [
     {
@@ -727,6 +727,25 @@
       "source": "https://feverup.com/m/863634",
       "mid": "863634",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "fabrik-10-aniversario-de-150-by-fabrik-2027-02-20",
+      "club": "fabrik",
+      "title": "10º Aniversario de 150 by FABRIK",
+      "date": "2027-02-20",
+      "start": "18:00",
+      "end": "06:00",
+      "priceFrom": 25,
+      "age": "+18",
+      "description": "La celebración por todo lo alto del décimo aniversario de 150, la marca de hard más grande de España",
+      "tags": [
+        "Especial",
+        "Aniversario"
+      ],
+      "ticketUrl": "https://feverup.com/m/794415",
+      "source": "https://feverup.com/m/794415",
+      "mid": "794415",
+      "firstSeen": "2026-12-15"
     },
     {
       "id": "sala-el-sol-1111-en-sala-el-sol-madrid-2027-2027-03-05",
