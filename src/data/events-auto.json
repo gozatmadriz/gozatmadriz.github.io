@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:59:55.078Z",
+  "updatedAt": "2026-12-17T06:01:14.259Z",
   "source": "fever",
   "events": [
     {
@@ -697,7 +697,7 @@
       "date": "2027-02-13",
       "start": "20:00",
       "end": "06:00",
-      "priceFrom": 20,
+      "priceFrom": 25,
       "age": "+18",
       "description": "La edición número 182 de CODE con varios estilos musicales y diferentes áreas",
       "tags": [
