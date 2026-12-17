@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T06:01:14.259Z",
+  "updatedAt": "2026-12-17T17:03:47.705Z",
   "source": "fever",
   "events": [
     {
@@ -523,6 +523,25 @@
       "firstSeen": "2026-12-04"
     },
     {
+      "id": "independance-club-metalcore-and-numetal-history-special-party-2027-01-08",
+      "club": "independance-club",
+      "title": "Metalcore and Numetal History (Special Party)",
+      "date": "2027-01-08",
+      "start": "23:30",
+      "end": "06:00",
+      "priceFrom": 11,
+      "age": "+18",
+      "description": "Una sesión de DJs que recorre la historia de dos géneros potentes 🤘 Grita y salta con otros fans de la vieja y nueva escuela",
+      "tags": [
+        "Indie",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/828652",
+      "source": "https://feverup.com/m/828652",
+      "mid": "828652",
+      "firstSeen": "2026-12-17"
+    },
+    {
       "id": "kapital-world-levi-2027-01-15",
       "club": "teatro-kapital",
       "title": "Kapital World con Levi",
@@ -746,6 +765,24 @@
       "source": "https://feverup.com/m/794415",
       "mid": "794415",
       "firstSeen": "2026-12-15"
+    },
+    {
+      "id": "fabrik-loop-febrero-2027-02-27",
+      "club": "fabrik",
+      "title": "LOOP febrero",
+      "date": "2027-02-27",
+      "start": "18:00",
+      "end": "06:00",
+      "priceFrom": 20,
+      "age": "+18",
+      "description": "⛓ El regreso de LOOP a FABRIK con el mejor sonido house",
+      "tags": [
+        "House"
+      ],
+      "ticketUrl": "https://feverup.com/m/866669",
+      "source": "https://feverup.com/m/866669",
+      "mid": "866669",
+      "firstSeen": "2026-12-17"
     },
     {
       "id": "sala-el-sol-1111-en-sala-el-sol-madrid-2027-2027-03-05",
