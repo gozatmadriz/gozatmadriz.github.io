@@ -1,25 +1,7 @@
 {
-  "updatedAt": "2026-12-17T17:03:47.705Z",
+  "updatedAt": "2026-12-18T06:00:50.607Z",
   "source": "fever",
   "events": [
-    {
-      "id": "siroco-azyphera-bright-sessions-2026-12-16",
-      "club": "siroco",
-      "title": "Azyphera Bright Sessions",
-      "date": "2026-12-16",
-      "start": "23:59",
-      "priceFrom": 12,
-      "age": "+18",
-      "description": "☀️ Una sesión de trance luminoso con energía solar en Siroco",
-      "tags": [
-        "Indie",
-        "Pop"
-      ],
-      "ticketUrl": "https://feverup.com/m/876400",
-      "source": "https://feverup.com/m/876400",
-      "mid": "876400",
-      "firstSeen": "2026-12-14"
-    },
     {
       "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-17",
       "club": "cafe-berlin",
@@ -473,7 +455,7 @@
       "title": "LOOP NYD Festival 2027",
       "date": "2027-01-01",
       "start": "17:00",
-      "priceFrom": 55,
+      "priceFrom": 60,
       "age": "+18",
       "lineup": "Paco Osuna, Marco Carola y más",
       "description": "Más de 20 horas de festival en 6 áreas para empezar el año, hasta la mañana del 2 de enero.",
@@ -708,6 +690,25 @@
       "source": "https://feverup.com/m/874493",
       "mid": "874493",
       "firstSeen": "2026-12-11"
+    },
+    {
+      "id": "independance-club-tardeo-la-ruta-del-bacalao-fiesta-homenaje-2027-02-13",
+      "club": "independance-club",
+      "title": "Tardeo La Ruta del Bacalao (Fiesta Homenaje)",
+      "date": "2027-02-13",
+      "start": "17:00",
+      "priceFrom": 11,
+      "age": "+18",
+      "description": "Una tarde de baile que homenajea la Ruta del Bacalao",
+      "tags": [
+        "Tardeo",
+        "Remember",
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/881159",
+      "source": "https://feverup.com/m/881159",
+      "mid": "881159",
+      "firstSeen": "2026-12-18"
     },
     {
       "id": "fabrik-code-182-2027-02-13",
