@@ -1,44 +1,7 @@
 {
-  "updatedAt": "2026-12-18T16:59:43.540Z",
+  "updatedAt": "2026-12-19T05:56:21.060Z",
   "source": "fever",
   "events": [
-    {
-      "id": "cafe-berlin-dance-afrika-dj-mois-dj-mba-2026-12-17",
-      "club": "cafe-berlin",
-      "title": "Dance Afrika • Dj Mois & Dj MBA",
-      "date": "2026-12-17",
-      "start": "23:45",
-      "end": "05:30",
-      "priceFrom": 10,
-      "age": "+18",
-      "description": "Una sesión de dj que reúne sonidos africanos y música urbana",
-      "tags": [
-        "Reggaeton",
-        "Afro"
-      ],
-      "ticketUrl": "https://feverup.com/m/863524",
-      "source": "https://feverup.com/m/863524",
-      "mid": "863524",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "siroco-la-capital-del-perreo-2026-12-17",
-      "club": "siroco",
-      "title": "La Capital del Perreo",
-      "date": "2026-12-17",
-      "start": "23:59",
-      "priceFrom": 10,
-      "age": "+18",
-      "description": "Una party latin_tropical de reggaeton old school para volver a las raíces",
-      "tags": [
-        "Reggaeton",
-        "Latino"
-      ],
-      "ticketUrl": "https://feverup.com/m/867972",
-      "source": "https://feverup.com/m/867972",
-      "mid": "867972",
-      "firstSeen": "2026-12-04"
-    },
     {
       "id": "sala-el-sol-pogo-dj-thank-you-valium-pogo-djs-2026-12-18",
       "club": "sala-el-sol",
