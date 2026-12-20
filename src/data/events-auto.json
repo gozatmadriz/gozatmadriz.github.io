@@ -1,42 +1,7 @@
 {
-  "updatedAt": "2026-12-19T05:56:21.060Z",
+  "updatedAt": "2026-12-20T05:55:16.685Z",
   "source": "fever",
   "events": [
-    {
-      "id": "sala-el-sol-pogo-dj-thank-you-valium-pogo-djs-2026-12-18",
-      "club": "sala-el-sol",
-      "title": "Pogo: Dj Thank You + Valium + Pogo djs",
-      "date": "2026-12-18",
-      "start": "23:59",
-      "priceFrom": 22,
-      "age": "+18",
-      "description": "Una noche de sesiones electrónicas en la sala El Sol",
-      "tags": [
-        "Indie",
-        "Rock"
-      ],
-      "ticketUrl": "https://feverup.com/m/874658",
-      "source": "https://feverup.com/m/874658",
-      "mid": "874658",
-      "firstSeen": "2026-12-11"
-    },
-    {
-      "id": "siroco-mercromina-club-2026-12-18",
-      "club": "siroco",
-      "title": "Mercromina Club",
-      "date": "2026-12-18",
-      "start": "23:59",
-      "priceFrom": 16,
-      "age": "+18",
-      "description": "🎛️ Dos plantas y dos DJ sets para la última fecha del año",
-      "tags": [
-        "Reggaeton"
-      ],
-      "ticketUrl": "https://feverup.com/m/874632",
-      "source": "https://feverup.com/m/874632",
-      "mid": "874632",
-      "firstSeen": "2026-12-11"
-    },
     {
       "id": "fabrik-masters-of-hardcore-2026-12-19",
       "club": "fabrik",
