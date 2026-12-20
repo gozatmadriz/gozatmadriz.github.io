@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T05:55:16.685Z",
+  "updatedAt": "2026-12-20T17:24:02.283Z",
   "source": "fever",
   "events": [
     {
@@ -505,6 +505,23 @@
       "source": "https://feverup.com/m/704923",
       "mid": "704923",
       "firstSeen": "2026-12-01"
+    },
+    {
+      "id": "independance-club-fiesta-de-regreso-a-los-80s-2027-01-16",
+      "club": "independance-club",
+      "title": "Fiesta de Regreso a los 80s",
+      "date": "2027-01-16",
+      "start": "23:30",
+      "priceFrom": 11,
+      "age": "+18",
+      "description": "Una fiesta ochentera transforma la sala con luces, sonido y estética",
+      "tags": [
+        "Años 80-90"
+      ],
+      "ticketUrl": "https://feverup.com/m/828503",
+      "source": "https://feverup.com/m/828503",
+      "mid": "828503",
+      "firstSeen": "2026-12-20"
     },
     {
       "id": "fabrik-ar-gang-2027-01-23",
