@@ -1,62 +1,7 @@
 {
-  "updatedAt": "2026-12-20T17:24:02.283Z",
+  "updatedAt": "2026-12-21T06:18:42.085Z",
   "source": "fever",
   "events": [
-    {
-      "id": "fabrik-masters-of-hardcore-2026-12-19",
-      "club": "fabrik",
-      "title": "Masters of Hardcore 2026",
-      "date": "2026-12-19",
-      "start": "18:00",
-      "end": "06:00",
-      "priceFrom": 35,
-      "age": "+18",
-      "description": "13 horas de hardcore y uptempo en más de 4 áreas, con la marca de referencia del género.",
-      "tags": [
-        "Hardcore",
-        "Especial"
-      ],
-      "ticketUrl": "https://feverup.com/m/590386",
-      "source": "https://feverup.com/m/590386",
-      "mid": "590386",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "siroco-presion-betty-bunny-sara-otero-2026-12-19",
-      "club": "siroco",
-      "title": "Presión: Betty Bunny, Sara Otero",
-      "date": "2026-12-19",
-      "start": "23:59",
-      "end": "06:00",
-      "priceFrom": 14,
-      "age": "+18",
-      "description": "🔊 Una sesión de reggaetón de sótano diseñada para bailar cerca",
-      "tags": [
-        "Reggaeton"
-      ],
-      "ticketUrl": "https://feverup.com/m/863766",
-      "source": "https://feverup.com/m/863766",
-      "mid": "863766",
-      "firstSeen": "2026-12-01"
-    },
-    {
-      "id": "siroco-notorious-session-2026-12-19",
-      "club": "siroco",
-      "title": "Notorious session",
-      "date": "2026-12-19",
-      "start": "23:59",
-      "priceFrom": 16,
-      "age": "+18",
-      "description": "Un Special DJ Set para despedir el año en Siroco",
-      "tags": [
-        "Indie",
-        "Pop"
-      ],
-      "ticketUrl": "https://feverup.com/m/868031",
-      "source": "https://feverup.com/m/868031",
-      "mid": "868031",
-      "firstSeen": "2026-12-04"
-    },
     {
       "id": "siroco-abyss-techno-club-2026-12-20",
       "club": "siroco",
@@ -785,6 +730,24 @@
       "source": "https://feverup.com/m/601750",
       "mid": "601750",
       "firstSeen": "2026-12-10"
+    },
+    {
+      "id": "copernico-the-club-colectivo-da-silva-madrid-2027-2027-05-22",
+      "club": "copernico-the-club",
+      "title": "COLECTIVO DA SILVA MADRID 2027",
+      "date": "2027-05-22",
+      "start": "21:00",
+      "end": "21:00",
+      "priceFrom": 18,
+      "description": "Un directo de COLECTIVO DA SILVA en España 👉 Un concierto lleno de energía y ritmo",
+      "tags": [
+        "Reggaeton",
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/796829",
+      "source": "https://feverup.com/m/796829",
+      "mid": "796829",
+      "firstSeen": "2026-12-21"
     },
     {
       "id": "fabrik-24-aniversario-de-fabrik-2027-06-05",
