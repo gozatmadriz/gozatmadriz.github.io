@@ -1,44 +1,7 @@
 {
-  "updatedAt": "2026-12-21T06:18:42.085Z",
+  "updatedAt": "2026-12-22T06:06:05.611Z",
   "source": "fever",
   "events": [
-    {
-      "id": "siroco-abyss-techno-club-2026-12-20",
-      "club": "siroco",
-      "title": "Abyss Techno Club",
-      "date": "2026-12-20",
-      "start": "23:00",
-      "priceFrom": 12,
-      "age": "+18",
-      "description": "Una party de aniversario con techno underground pinchado a vinilo",
-      "tags": [
-        "Especial",
-        "Aniversario",
-        "Techno"
-      ],
-      "ticketUrl": "https://feverup.com/m/867836",
-      "source": "https://feverup.com/m/867836",
-      "mid": "867836",
-      "firstSeen": "2026-12-04"
-    },
-    {
-      "id": "siroco-fan-club-2026-12-20",
-      "club": "siroco",
-      "title": "Fan Club",
-      "date": "2026-12-20",
-      "start": "23:00",
-      "priceFrom": 12,
-      "age": "+18",
-      "description": "🪭 Una sesión de club para bailar y conectar al ritmo electrónico",
-      "tags": [
-        "Techno",
-        "House"
-      ],
-      "ticketUrl": "https://feverup.com/m/867927",
-      "source": "https://feverup.com/m/867927",
-      "mid": "867927",
-      "firstSeen": "2026-12-04"
-    },
     {
       "id": "cafe-berlin-belen-lopez-navidad-flamenca-2026-12-23",
       "club": "cafe-berlin",
