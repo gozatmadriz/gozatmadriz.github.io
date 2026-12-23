@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:05:07.754Z",
+  "updatedAt": "2026-12-23T17:11:46.384Z",
   "source": "fever",
   "events": [
     {
@@ -360,6 +360,59 @@
       "firstSeen": "2026-12-17"
     },
     {
+      "id": "siroco-discoscuro-2027-01-08",
+      "club": "siroco",
+      "title": "Discoscuro",
+      "date": "2027-01-08",
+      "start": "23:59",
+      "priceFrom": 14,
+      "age": "+18",
+      "description": "Una cita de electro en Siroco, en la ciudad de Madrid",
+      "tags": [
+        "Indie",
+        "Pop"
+      ],
+      "ticketUrl": "https://feverup.com/m/886664",
+      "source": "https://feverup.com/m/886664",
+      "mid": "886664",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "id": "sala-el-sol-control-by-sara-frick-2027-01-08",
+      "club": "sala-el-sol",
+      "title": "CONTROL by Sara Frick",
+      "date": "2027-01-08",
+      "start": "23:59",
+      "priceFrom": 25,
+      "age": "+18",
+      "description": "Una noche de electrónica, libertad y deseo en El Sol 🌙 El regreso de CONTROL con un nuevo ritual sonoro y carnal",
+      "tags": [
+        "Indie",
+        "Rock"
+      ],
+      "ticketUrl": "https://feverup.com/m/886629",
+      "source": "https://feverup.com/m/886629",
+      "mid": "886629",
+      "firstSeen": "2026-12-23"
+    },
+    {
+      "id": "siroco-aura-2027-01-09",
+      "club": "siroco",
+      "title": "Aura",
+      "date": "2027-01-09",
+      "start": "23:59",
+      "priceFrom": 13,
+      "age": "+18",
+      "description": "Una cita de electro en Siroco para disfrutar de la música",
+      "tags": [
+        "Techno"
+      ],
+      "ticketUrl": "https://feverup.com/m/886595",
+      "source": "https://feverup.com/m/886595",
+      "mid": "886595",
+      "firstSeen": "2026-12-23"
+    },
+    {
       "id": "kapital-world-levi-2027-01-15",
       "club": "teatro-kapital",
       "title": "Kapital World con Levi",
@@ -430,6 +483,23 @@
       "source": "https://feverup.com/m/828503",
       "mid": "828503",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "independance-club-studio-54-homage-tardeo-1970s-1980s-disco-dance-2027-01-23",
+      "club": "independance-club",
+      "title": "Studio 54 Homage - Tardeo 1970s & 1980s Disco Dance",
+      "date": "2027-01-23",
+      "start": "18:00",
+      "priceFrom": 10,
+      "age": "+18",
+      "description": "🪩 Una sesión type:gig de disco, funk y dance para bailar",
+      "tags": [
+        "Tardeo"
+      ],
+      "ticketUrl": "https://feverup.com/m/886851",
+      "source": "https://feverup.com/m/886851",
+      "mid": "886851",
+      "firstSeen": "2026-12-23"
     },
     {
       "id": "fabrik-ar-gang-2027-01-23",
@@ -719,7 +789,7 @@
       "date": "2027-06-05",
       "start": "17:00",
       "end": "17:00",
-      "priceFrom": 20,
+      "priceFrom": 25,
       "age": "+18",
       "description": "La celebración por todo lo alto del 24 aniversario del club más importante de la península",
       "tags": [
