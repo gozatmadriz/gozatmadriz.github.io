@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T06:07:54.327Z",
+  "updatedAt": "2026-12-24T17:08:36.039Z",
   "source": "fever",
   "events": [
     {
@@ -325,6 +325,23 @@
       "firstSeen": "2026-12-01"
     },
     {
+      "id": "fabrik-matinal-loop-mesas-v-i-p-2027-01-02",
+      "club": "fabrik",
+      "title": "MATINAL LOOP MESAS V.I.P",
+      "date": "2027-01-02",
+      "priceFrom": 200,
+      "age": "+18",
+      "description": "⛓ El regreso de LOOP en Año Nuevo con uno de los eventos más grandes de la temporada en FABRIK .",
+      "tags": [
+        "Especial",
+        "Año Nuevo"
+      ],
+      "ticketUrl": "https://feverup.com/m/886985",
+      "source": "https://feverup.com/m/886985",
+      "mid": "886985",
+      "firstSeen": "2026-12-24"
+    },
+    {
       "id": "sala-el-sol-carbon-2027-01-05",
       "club": "sala-el-sol",
       "title": "Carbón",
@@ -394,6 +411,23 @@
       "source": "https://feverup.com/m/886629",
       "mid": "886629",
       "firstSeen": "2026-12-23"
+    },
+    {
+      "id": "siroco-raw-18-2027-01-08",
+      "club": "siroco",
+      "title": "Raw #18",
+      "date": "2027-01-08",
+      "priceFrom": 14,
+      "age": "+18",
+      "description": "Una noche de electro con cinco artistas en el cartel",
+      "tags": [
+        "Indie",
+        "Pop"
+      ],
+      "ticketUrl": "https://feverup.com/m/887634",
+      "source": "https://feverup.com/m/887634",
+      "mid": "887634",
+      "firstSeen": "2026-12-24"
     },
     {
       "id": "siroco-aura-2027-01-09",
@@ -483,6 +517,23 @@
       "source": "https://feverup.com/m/828503",
       "mid": "828503",
       "firstSeen": "2026-12-20"
+    },
+    {
+      "id": "sala-el-sol-la-miniteka-2027-01-21",
+      "club": "sala-el-sol",
+      "title": "La Miniteka",
+      "date": "2027-01-21",
+      "start": "23:59",
+      "priceFrom": 9,
+      "age": "+18",
+      "description": "Una party latin inspirada en las fiestas de barrio colombianas",
+      "tags": [
+        "Latino"
+      ],
+      "ticketUrl": "https://feverup.com/m/887618",
+      "source": "https://feverup.com/m/887618",
+      "mid": "887618",
+      "firstSeen": "2026-12-24"
     },
     {
       "id": "independance-club-studio-54-homage-tardeo-1970s-1980s-disco-dance-2027-01-23",
