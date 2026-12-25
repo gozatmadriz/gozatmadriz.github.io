@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:10:44.739Z",
+  "updatedAt": "2026-12-25T17:02:54.622Z",
   "source": "fever",
   "events": [
     {
@@ -182,7 +182,7 @@
       "title": "SHARK en Nochevieja",
       "date": "2026-12-31",
       "start": "23:59",
-      "priceFrom": 45,
+      "priceFrom": 50,
       "age": "+18",
       "description": "Varias salas: de sonidos urbanos y comerciales a electrónica, con invitados especiales.",
       "tags": [
