@@ -1,25 +1,7 @@
 {
-  "updatedAt": "2026-12-24T17:08:36.039Z",
+  "updatedAt": "2026-12-25T06:10:44.739Z",
   "source": "fever",
   "events": [
-    {
-      "id": "cafe-berlin-belen-lopez-navidad-flamenca-2026-12-23",
-      "club": "cafe-berlin",
-      "title": "Belén López – Navidad Flamenca",
-      "date": "2026-12-23",
-      "start": "20:00",
-      "priceFrom": 22,
-      "age": "+18",
-      "description": "Una propuesta de baile flamenco que une técnica y emoción",
-      "tags": [
-        "Especial",
-        "Navidad"
-      ],
-      "ticketUrl": "https://feverup.com/m/867860",
-      "source": "https://feverup.com/m/867860",
-      "mid": "867860",
-      "firstSeen": "2026-12-04"
-    },
     {
       "id": "planet-club-nochebuena-2026-12-24",
       "club": "planet-club",
@@ -291,7 +273,7 @@
       "title": "LOOP NYD Festival 2027",
       "date": "2027-01-01",
       "start": "17:00",
-      "priceFrom": 60,
+      "priceFrom": 65,
       "age": "+18",
       "lineup": "Paco Osuna, Marco Carola y más",
       "description": "Más de 20 horas de festival en 6 áreas para empezar el año, hasta la mañana del 2 de enero.",
