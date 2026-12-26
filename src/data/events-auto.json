@@ -1,24 +1,7 @@
 {
-  "updatedAt": "2026-12-25T17:02:54.622Z",
+  "updatedAt": "2026-12-26T05:59:27.096Z",
   "source": "fever",
   "events": [
-    {
-      "id": "planet-club-nochebuena-2026-12-24",
-      "club": "planet-club",
-      "title": "Nochebuena",
-      "date": "2026-12-24",
-      "priceFrom": 15,
-      "description": "🎄 Celebra una fiesta especial de Nochebuena después de la cena en el centro de Madrid",
-      "tags": [
-        "Especial",
-        "Navidad",
-        "Reggaeton"
-      ],
-      "ticketUrl": "https://feverup.com/m/866880",
-      "source": "https://feverup.com/m/866880",
-      "mid": "866880",
-      "firstSeen": "2026-12-05"
-    },
     {
       "id": "siroco-circuito-electrico-2026-12-25",
       "club": "siroco",
